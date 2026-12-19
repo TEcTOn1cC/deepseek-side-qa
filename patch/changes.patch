@@ -1,0 +1,3185 @@
+diff --git a/packages/experimental/client-ui-side-qa/cordis.patch.yml b/packages/experimental/client-ui-side-qa/cordis.patch.yml
+new file mode 100644
+index 0000000000..796ffc7208
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/cordis.patch.yml
+@@ -0,0 +1,4 @@
++# Opt-in side Q&A plugin: one browser plugin row after the shipped Web layers.
++- insert:
++    - id: side-qa
++      name: '@deepseek-ai/dsh-client-ui-side-qa'
+diff --git a/packages/experimental/client-ui-side-qa/package.json b/packages/experimental/client-ui-side-qa/package.json
+new file mode 100644
+index 0000000000..67c21791d8
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/package.json
+@@ -0,0 +1,141 @@
++{
++  "name": "@deepseek-ai/dsh-client-ui-side-qa",
++  "version": "0.3.0-rc.4",
++  "description": "Side Q&A tab in the right Sidebar: blank side sessions with plugin-local model switching",
++  "type": "module",
++  "repository": {
++    "type": "git",
++    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
++    "directory": "packages/experimental/client-ui-side-qa"
++  },
++  "exports": {
++    ".": {
++      "types": "./lib/types/index.d.ts",
++      "default": "./lib/index.js"
++    },
++    "./client": {
++      "types": "./lib/types/client/index.d.ts",
++      "default": "./lib/client.js"
++    },
++    "./remote": {
++      "types": "./lib/typert.remote-client.d.ts",
++      "default": "./lib/typert.remote-client.js"
++    },
++    "./typert": {
++      "types": "./lib/typert.host.d.ts",
++      "default": "./lib/typert.host.js"
++    },
++    "./types": {
++      "types": "./lib/types/types.d.ts"
++    },
++    "./cordis.patch.yml": "./cordis.patch.yml",
++    "./locale/*.json": "./locale/*.json",
++    "./src/*": "./src/*",
++    "./package.json": "./package.json"
++  },
++  "files": [
++    "locale/*.json",
++    "lib/index.js",
++    "lib/client.js",
++    "cordis.patch.yml",
++    "lib/types/**/*.d.ts",
++    "lib/types/**/*.d.ts.map",
++    "lib/**/*.js.map",
++    "lib/typert.host.js",
++    "lib/typert.host.d.ts",
++    "lib/typert.remote-client.js",
++    "lib/typert.remote-client.d.ts",
++    "lib/typert.remote-client.d.ts.map",
++    "src"
++  ],
++  "dsh": {
++    "bundle": {
++      "patch": "./cordis.patch.yml"
++    },
++    "client": {
++      "inject": [
++        "@deepseek-ai/dsh-api-remote-access",
++        "@deepseek-ai/dsh-api-remotes",
++        "@deepseek-ai/dsh-api-session-controller",
++        "@deepseek-ai/dsh-api-settings-controller",
++        "@deepseek-ai/dsh-client-config",
++        "@deepseek-ai/dsh-client-locale",
++        "@deepseek-ai/dsh-client-resources",
++        "@deepseek-ai/dsh-client-shortcuts",
++        "@deepseek-ai/dsh-client-ui-commands",
++        "@deepseek-ai/dsh-client-ui-chat",
++        "@deepseek-ai/dsh-client-ui-conversation",
++        "@deepseek-ai/dsh-client-ui-primitives",
++        "@deepseek-ai/dsh-client-ui-renderer",
++        "@deepseek-ai/dsh-client-ui-session",
++        "@deepseek-ai/dsh-client-ui-session-panel",
++        "@deepseek-ai/dsh-client-ui-session-status",
++        "@deepseek-ai/dsh-client-ui-sidebar-right",
++        "@deepseek-ai/dsh-client-ui-workspace"
++      ],
++      "platform": "web"
++    }
++  },
++  "scripts": {
++    "bundle": "tsdown",
++    "watch": "tsdown --watch"
++  },
++  "license": "MIT",
++  "peerDependencies": {
++    "@deepseek-ai/cordis": "workspace:~",
++    "@deepseek-ai/dsh-session": "workspace:*",
++    "@deepseek-ai/dsh-session-store": "workspace:*",
++    "@deepseek-ai/dsh-session-query": "workspace:*"
++  },
++  "dependencies": {
++    "@deepseek-ai/dsh-brand": "workspace:*",
++    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
++    "@deepseek-ai/schemastery": "workspace:~",
++    "zod": "4.6.6"
++  },
++  "devDependencies": {
++    "@deepseek-ai/cordis": "workspace:~",
++    "@deepseek-ai/dsh-agent": "workspace:*",
++    "@deepseek-ai/dsh-commands": "workspace:*",
++    "@deepseek-ai/dsh-agent-default-model": "workspace:*",
++    "@deepseek-ai/dsh-agent-preset-registry": "workspace:*",
++    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
++    "@deepseek-ai/dsh-api-remotes": "workspace:*",
++    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
++    "@deepseek-ai/dsh-api-settings-controller": "workspace:*",
++    "@deepseek-ai/dsh-api-workspace-controller": "workspace:*",
++    "@deepseek-ai/dsh-client-config": "workspace:*",
++    "@deepseek-ai/dsh-client-locale": "workspace:*",
++    "@deepseek-ai/dsh-client-resources": "workspace:*",
++    "@deepseek-ai/dsh-client-shortcuts": "workspace:*",
++    "@deepseek-ai/dsh-client-store": "workspace:*",
++    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
++    "@deepseek-ai/dsh-client-ui-chat": "workspace:*",
++    "@deepseek-ai/dsh-client-ui-commands": "workspace:*",
++    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
++    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
++    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
++    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
++    "@deepseek-ai/dsh-client-ui-session-panel": "workspace:*",
++    "@deepseek-ai/dsh-client-ui-session-status": "workspace:*",
++    "@deepseek-ai/dsh-client-ui-sidebar-right": "workspace:*",
++    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
++    "@deepseek-ai/dsh-client-ui-workspace": "workspace:*",
++    "@deepseek-ai/dsh-llm": "workspace:*",
++    "@deepseek-ai/dsh-session": "workspace:*",
++    "@deepseek-ai/dsh-session-projection": "workspace:*",
++    "@deepseek-ai/dsh-session-query": "workspace:*",
++    "@deepseek-ai/dsh-session-store": "workspace:*",
++    "@deepseek-ai/dsh-session-title": "workspace:*",
++    "@deepseek-ai/dsh-system-prompt": "workspace:*",
++    "@deepseek-ai/dsh-workspace": "workspace:*",
++    "@testing-library/react": "^16.3.3",
++    "react": "^19.3.1",
++    "react-dom": "^19.3.1"
++  },
++  "publishConfig": {
++    "access": "public"
++  },
++  "main": "lib/index.js",
++  "types": "lib/types/index.d.ts"
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/archive.ts b/packages/experimental/client-ui-side-qa/src/archive.ts
+new file mode 100644
+index 0000000000..a0a18729d2
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/archive.ts
+@@ -0,0 +1,78 @@
++/** Host check-and-archive for a side Q&A session closed before any usage event. */
++import type { Context } from '@deepseek-ai/cordis'
++import { SessionLogOffset } from '@deepseek-ai/dsh-session'
++import type { SessionEvent, SessionId, UserMessage } from '@deepseek-ai/dsh-session'
++import { SessionQueryError, type SessionObservation } from '@deepseek-ai/dsh-session-query'
++import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
++import type {} from '@deepseek-ai/dsh-commands'
++import type {} from '@deepseek-ai/dsh-workspace'
++import type { SideQaArchiveUnusedValue } from './types.ts'
++
++function isUserPrompt(message: UserMessage): boolean {
++  return message.source.kind === 'user'
++}
++
++/**
++ * Whether one Session event represents user or turn activity in a side Q&A session.
++ * @param event - Session event to classify.
++ * @returns true for a started turn, user message, logged command, compaction, or user inbox prompt.
++ */
++export function isSideQaUsageEvent(event: SessionEvent): boolean {
++  switch (event.type) {
++    case 'turn/start':
++    case 'user/message':
++    case 'command/run':
++      return true
++    case 'agent/inbox/spliced':
++      return event.data.inserted.some(isUserPrompt)
++    default:
++      return event.type.startsWith('compaction/')
++  }
++}
++
++async function readOwnEvents(ctx: Context, sessionId: SessionId): Promise<readonly SessionEvent[]> {
++  let observed: SessionObservation
++  try {
++    observed = await ctx.sessionQuery.observeSession(sessionId, { projectionMode: 'none' })
++  } catch (error) {
++    if (error instanceof SessionQueryError && error.code === 'SESSION_QUERY_SESSION_NOT_FOUND') {
++      throw new RemoteError('session/not-found', `session "${sessionId}" not found`, { sessionId })
++    }
++    throw new RemoteError('gateway/internal', `unused check unavailable for session "${sessionId}": ${String(error)}`, {})
++  }
++  using child = observed
++  if (child.header.origin !== 'side') {
++    throw new RemoteError('gateway/bad-request', 'only a side session can be auto-archived as unused', {})
++  }
++  if (child.cursor < child.inheritedEventCount) return []
++  try {
++    return await child.data.readEvents(child.inheritedEventCount, SessionLogOffset(child.cursor + 1))
++  } catch (error) {
++    throw new RemoteError('gateway/internal', `unused check unavailable for session "${sessionId}": ${String(error)}`, {})
++  }
++}
++
++/**
++ * Archive one side Q&A session when its Host log contains no usage event.
++ * @param ctx - Host context carrying the Session query and Workspace services.
++ * @param sessionId - side Q&A Session identity.
++ * @returns whether the Host archived the session.
++ */
++export async function archiveUnusedSideQaSession(
++  ctx: Context,
++  sessionId: SessionId,
++): Promise<SideQaArchiveUnusedValue> {
++  if (ctx.workspaceRegistry.archivedSessionIds.includes(sessionId)) return { archived: false }
++  const ownEvents = await readOwnEvents(ctx, sessionId)
++  if (ownEvents.some(isSideQaUsageEvent)) return { archived: false }
++  try {
++    await ctx.workspaceRegistry.archiveSession(sessionId)
++  } catch (error) {
++    if (error instanceof Error && error.name === 'WorkspaceActiveSessionError') return { archived: false }
++    if (error instanceof Error && error.name === 'WorkspaceUnknownSessionError') {
++      throw new RemoteError('session/not-found', error.message, { sessionId }, { cause: error })
++    }
++    throw new RemoteError('gateway/internal', `failed to archive unused session "${sessionId}": ${String(error)}`, {})
++  }
++  return { archived: true }
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/client/context-persistence.ts b/packages/experimental/client-ui-side-qa/src/client/context-persistence.ts
+new file mode 100644
+index 0000000000..b75dddac9c
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/client/context-persistence.ts
+@@ -0,0 +1,119 @@
++/** Context-envelope serialization boundary and localStorage scrub for side Q&A drafts. */
++import type { SessionId } from '@deepseek-ai/dsh-session/types'
++
++/** Opening marker of the side Q&A context envelope inside a composer draft. */
++export const CONTEXT_START = '<side-qa-context>'
++
++/** Closing marker of the side Q&A context envelope inside a composer draft. */
++export const CONTEXT_END = '</side-qa-context>'
++
++const CONVERSATION_STORAGE_PREFIX = 'dsh.conversation.'
++
++/** Minimal browser storage surface used to remove context from persisted Conversation drafts. */
++export interface ContextStorage {
++  getItem(key: string): string | null
++  setItem(key: string, value: string): void
++  removeItem(key: string): void
++}
++
++function isRecord(value: unknown): value is Record<string, unknown> {
++  return typeof value === 'object' && value !== null && !Array.isArray(value)
++}
++
++function defaultStorage(): ContextStorage | undefined {
++  return typeof localStorage === 'undefined' ? undefined : localStorage
++}
++
++/**
++ * Remove every side Q&A context envelope from a draft while preserving the user's remaining text.
++ * @param draft - composer draft text that may contain one envelope block.
++ * @returns draft text without any envelope block, trimmed at the joined edges.
++ */
++export function stripContextEnvelope(draft: string): string {
++  const start = draft.indexOf(CONTEXT_START)
++  if (start === -1) return draft.trim()
++  const end = draft.indexOf(CONTEXT_END, start)
++  if (end === -1) return draft.trim()
++  const before = draft.slice(0, start).trimEnd()
++  const after = draft.slice(end + CONTEXT_END.length).trimStart()
++  if (before === '') return after.trim()
++  if (after === '') return before.trim()
++  return `${before}\n\n${after}`
++}
++
++/**
++ * Compose the message text for one side Q&A submission from an in-memory envelope and the draft.
++ * @param envelope - serialized context envelope for the attached selection/file items.
++ * @param draft - current composer draft, possibly carrying a legacy envelope.
++ * @returns the envelope followed by the user's question text.
++ */
++export function composeContextSubmission(envelope: string, draft: string): string {
++  const base = stripContextEnvelope(draft)
++  return base === '' ? envelope : `${envelope}\n\n${base}`
++}
++
++/**
++ * Remove side Q&A context envelopes from the Conversation's persisted draft entry.
++ * Context items live only in the panel's memory; scrubbing removes envelopes left
++ * by an older draft or by the synchronous submit handoff so selections and file
++ * markers never remain in localStorage.
++ * @param sessionId - Session whose `dsh.conversation.<sessionId>` entry is scrubbed.
++ * @param storage - optional storage implementation for tests; defaults to browser localStorage.
++ */
++export function scrubPersistedConversationContext(
++  sessionId: SessionId,
++  storage: ContextStorage | undefined = defaultStorage(),
++): void {
++  if (storage === undefined) return
++  const key = `${CONVERSATION_STORAGE_PREFIX}${sessionId}`
++  let raw: string | null
++  try {
++    raw = storage.getItem(key)
++  } catch (_storageUnavailable) {
++    // Unavailable storage holds no persisted context to scrub.
++    return
++  }
++  if (raw === null || !raw.includes(CONTEXT_START)) return
++  let parsed: unknown
++  try {
++    parsed = JSON.parse(raw)
++  } catch (_invalidJson) {
++    try {
++      storage.removeItem(key)
++    } catch (_storageUnavailable) {
++      // Storage teardown races can make removal unavailable; nothing further can be scrubbed.
++    }
++    return
++  }
++  if (!isRecord(parsed) || !isRecord(parsed.draft) || typeof parsed.draft.text !== 'string') {
++    try {
++      storage.removeItem(key)
++    } catch (_storageUnavailable) {
++      // Storage teardown races can make removal unavailable; nothing further can be scrubbed.
++    }
++    return
++  }
++  const draft = parsed.draft
++  const text = parsed.draft.text
++  if (!text.includes(CONTEXT_START)) return
++  const stripped = stripContextEnvelope(text)
++  const references = Array.isArray(draft.references) ? draft.references : []
++  const quotes = Array.isArray(draft.quotes) ? draft.quotes : []
++  const view = 'view' in parsed ? parsed.view : null
++  const viewRequest = 'viewRequest' in parsed ? parsed.viewRequest : null
++  const empty = stripped === ''
++    && references.length === 0
++    && quotes.length === 0
++    && (view === null || view === undefined)
++    && (viewRequest === null || viewRequest === undefined)
++  try {
++    if (empty) storage.removeItem(key)
++    else storage.setItem(key, JSON.stringify({ ...parsed, draft: { ...draft, text: stripped } }))
++  } catch (_storageUnavailable) {
++    try {
++      storage.removeItem(key)
++    } catch (_storageTeardown) {
++      // Storage teardown races can make removal unavailable; nothing further can be scrubbed.
++    }
++  }
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/client/control.ts b/packages/experimental/client-ui-side-qa/src/client/control.ts
+new file mode 100644
+index 0000000000..30b53762cf
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/client/control.ts
+@@ -0,0 +1,297 @@
++/** Client ownership of side Q&A creation, model control, notices, and unused-tab archiving. */
++import type { Context } from '@deepseek-ai/cordis'
++import type { SyncedConfig } from '@deepseek-ai/dsh-client-config/types'
++import type {} from '@deepseek-ai/dsh-api-remote-access/client'
++import type {} from '@deepseek-ai/dsh-api-remotes/client'
++import type {} from '@deepseek-ai/dsh-api-session-controller/client'
++import type { ModelCatalog } from '@deepseek-ai/dsh-api-settings-controller/types'
++import type { ModelSelection } from '@deepseek-ai/dsh-api-remotes/client'
++import type { SidebarRightPlacement, SidebarRightTarget, TabRecord } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
++import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
++import type { SessionId } from '@deepseek-ai/dsh-session/types'
++import type {} from '@deepseek-ai/dsh-client-ui-side-qa/remote'
++import type { SideQaConfig } from '../types.ts'
++import { parseSideqaAddress, sideqaAddress } from './resource.ts'
++
++/** Locale keys that {@link SideqaToast} renders as a top-level Toast. */
++export type SideqaNoticeKey =
++  | 'createFailed'
++  | 'createFromSideForbidden'
++  | 'createFromSubagentForbidden'
++  | 'noSession'
++  | 'defaultModelFallback'
++  | 'workspaceAttachFailed'
++
++/** Transient outcome rendered by the root overlay; `serial` restarts the Toast for a repeated notice. */
++export interface SideqaNotice {
++  readonly serial: number
++  readonly key: SideqaNoticeKey
++  readonly tone?: 'success' | undefined
++}
++
++/** Placement resolver evaluated once the created child is ready to open. */
++export type SideqaPlacement = SidebarRightPlacement | (() => SidebarRightPlacement)
++
++/** Result of loading the model catalog through the browser Remote. */
++export type SideqaCatalogResult =
++  | { readonly ok: true; readonly value: ModelCatalog }
++  | { readonly ok: false; readonly message: string }
++
++/** Result of switching one side Session's model through `sideQa.selectModel`. */
++export type SideqaSelectResult =
++  | { readonly ok: true }
++  | { readonly ok: false; readonly message: string }
++
++/** Public runtime configuration read by the panel at operation time. */
++export interface SideqaRuntimeConfig {
++  readonly includeSelection: boolean
++  readonly includeCurrentFile: boolean
++  readonly maxContextFiles: number
++  readonly maxContextChars: number
++}
++
++/** Creates side Q&A sessions, opens their Sidebar tabs, and serves model catalog/selection to the panel. */
++export class SideqaControl {
++  /** Latest outcome notice, retained across conversation navigation until dismissed. */
++  readonly notice = createSnapshotStore<SideqaNotice | null>(null)
++  private serial = 0
++  private closed = false
++  private readonly waiting = new Set<() => void>()
++
++  /**
++   * @param ctx - Client Remote, Session, Workspace, Conversation and right-Sidebar services.
++   * @param config - synced plugin configuration.
++   */
++  constructor(
++    private readonly ctx: Context,
++    private readonly config: SyncedConfig<SideQaConfig>,
++  ) {}
++
++  /**
++   * Create a blank side Q&A session through the `sideQa.create` Remote and open it in the
++   * right Sidebar of the Session on screen.
++   * @param sessionId - source conversation.
++   * @param placement - optional right-Sidebar pane/tab placement or deferred resolver.
++   * @returns whether the create request was accepted.
++   */
++  create(sessionId: SessionId, placement?: SideqaPlacement): boolean {
++    if (this.closed) return false
++    const main = this.ctx.sidebarRight.mounted.getSnapshot()
++    if (main === undefined) {
++      this.publish({ key: 'noSession' })
++      return false
++    }
++    const origin = this.ctx.sessions.list.getSnapshot().byId[sessionId]?.origin
++    if (origin === 'side') {
++      this.publish({ key: 'createFromSideForbidden' })
++      return false
++    }
++    if (origin === 'subagent') {
++      this.publish({ key: 'createFromSubagentForbidden' })
++      return false
++    }
++    void this.runCreate(sessionId, main, placement)
++    return true
++  }
++
++  /**
++   * Create a side Q&A session from a captured shortcut target, replacing a guide tab when targeted.
++   * @param target - live sidebar target captured when the shortcut resolved.
++   */
++  createFromTarget(target: SidebarRightTarget): void {
++    if (!this.ctx.sidebarRight.isTargetCurrent(target)) return
++    const tab = target.tabId === undefined
++      ? undefined
++      : this.ctx.sidebarRight.tabsIn(target.sessionId).find(candidate => candidate.id === target.tabId)
++    const guideTabId = tab?.kind === 'guide' ? tab.id : undefined
++    this.create(target.sessionId, () => {
++      if (guideTabId !== undefined) return { replaceTab: guideTabId }
++      return target.host === 'dock' && this.ctx.sidebarRight.isTargetCurrent(target)
++        ? { paneId: target.paneId }
++        : {}
++    })
++  }
++
++  /**
++   * Close open Sidebar tabs for an archived side Q&A session.
++   * @param sessionId - archived side Q&A child session.
++   */
++  closeArchivedTab(sessionId: SessionId): void {
++    if (this.closed) return
++    this.closeOpenTabs(sessionId)
++  }
++
++  /**
++   * Auto-archive an unused side Q&A session when its last visible tab closes.
++   * @param ownerSessionId - Session owning the closing right-Sidebar tab.
++   * @param tab - closing tab record.
++   */
++  closeTab(ownerSessionId: SessionId, tab: Pick<TabRecord, 'id' | 'contentId'>): void {
++    if (this.closed || (this.config.autoArchiveUnused.get() ?? true) === false) return
++    const childId = parseSideqaAddress(tab.contentId)
++    if (childId === undefined || !this.canAutoArchive(childId, ownerSessionId, tab.id)) return
++    void this.ctx.remote.sideQa.archiveUnused({ sessionId: childId }).then((result) => {
++      if (!result.ok && !this.closed) {
++        this.ctx.logger.warn('Side Q&A auto-archive on close failed', result.error)
++      }
++    }).catch((reason: unknown) => {
++      if (!this.closed) this.ctx.logger.warn('Side Q&A auto-archive on close failed', reason)
++    })
++  }
++
++  /**
++   * Close open Sidebar tabs whose side Q&A child is archived and archive newly archived tabs.
++   * @returns disposer stopping workspace and open-tab subscriptions.
++   */
++  watchArchivedTabs(): () => void {
++    let scheduled = false
++    let active = true
++    const flush = (): void => {
++      scheduled = false
++      if (!active || this.closed) return
++      const archived = new Set(this.ctx.workspaces.list.getSnapshot().archivedSessionIds)
++      if (archived.size === 0) return
++      const targets = new Set<SessionId>()
++      for (const entry of this.ctx.sidebarRight.openTabs.getSnapshot()) {
++        const childId = parseSideqaAddress(entry.contentId)
++        if (childId !== undefined && archived.has(childId)) targets.add(childId)
++      }
++      for (const childId of targets) this.closeOpenTabs(childId)
++    }
++    const schedule = (): void => {
++      if (scheduled) return
++      scheduled = true
++      queueMicrotask(flush)
++    }
++    schedule()
++    const offWorkspaces = this.ctx.workspaces.list.subscribe(schedule)
++    const offOpenTabs = this.ctx.sidebarRight.openTabs.subscribe(schedule)
++    return () => {
++      active = false
++      offOpenTabs()
++      offWorkspaces()
++    }
++  }
++
++  /**
++   * Read the current synced configuration for context bar operations.
++   * @returns normalized context limits and inclusion flags.
++   */
++  readConfig(): SideqaRuntimeConfig {
++    return {
++      includeSelection: this.config.includeSelection.get() ?? true,
++      includeCurrentFile: this.config.includeCurrentFile.get() ?? true,
++      maxContextFiles: this.config.maxContextFiles.get() ?? 5,
++      maxContextChars: this.config.maxContextChars.get() ?? 8000,
++    }
++  }
++
++  /**
++   * Load the Host model catalog through `remote.models.catalog()`.
++   * @returns the catalog, or the Remote failure message.
++   */
++  async loadCatalog(): Promise<SideqaCatalogResult> {
++    try {
++      const result = await this.ctx.remote.models.catalog()
++      if (!result.ok) return { ok: false, message: `${result.error.code}: ${result.error.message}` }
++      return { ok: true, value: result.value }
++    } catch (error) {
++      return { ok: false, message: error instanceof Error ? error.message : String(error) }
++    }
++  }
++
++  /**
++   * Switch one side Session's model through `remote.sideQa.selectModel()`, which
++   * records only that Session's selection and never writes the deployment default.
++   * @param request - target child Session and the requested route/effort.
++   * @returns success or the Remote failure message.
++   */
++  async selectModel(request: ModelSelection & { readonly sessionId: SessionId }): Promise<SideqaSelectResult> {
++    try {
++      const result = await this.ctx.remote.sideQa.selectModel(request)
++      if (!result.ok) return { ok: false, message: `${result.error.code}: ${result.error.message}` }
++      return { ok: true }
++    } catch (error) {
++      return { ok: false, message: error instanceof Error ? error.message : String(error) }
++    }
++  }
++
++  /** Clear the displayed notice. */
++  dismiss(): void {
++    this.notice.set(null)
++  }
++
++  /** Stop publishing results and release any pending list wait. */
++  dispose(): void {
++    this.closed = true
++    for (const release of this.waiting) release()
++  }
++
++  private publish(fields: Omit<SideqaNotice, 'serial'>): void {
++    this.notice.set({ serial: ++this.serial, ...fields })
++  }
++
++  private async runCreate(sessionId: SessionId, main: SessionId, placement?: SideqaPlacement): Promise<void> {
++    let result
++    const titlePrefix = this.config.tabTitle.get()
++    try {
++      result = await this.ctx.remote.sideQa.create({
++        parentSession: sessionId,
++        ...(titlePrefix === undefined ? {} : { titlePrefix }),
++      })
++    } catch (error) {
++      if (this.closed) return
++      this.ctx.logger.error('Side Q&A creation failed', error)
++      this.publish({ key: 'createFailed' })
++      return
++    }
++    if (this.closed) return
++    if (!result.ok) {
++      this.ctx.logger.error('Side Q&A creation failed', result.error)
++      this.publish({ key: 'createFailed' })
++      return
++    }
++    const { sessionId: childId, defaultModelError, workspaceAttachError } = result.value
++    if (defaultModelError !== undefined) this.publish({ key: 'defaultModelFallback' })
++    else if (workspaceAttachError !== undefined) this.publish({ key: 'workspaceAttachFailed' })
++    await this.listed(childId)
++    if (this.closed) return
++    const options = {
++      kind: 'sideqa',
++      ...(typeof placement === 'function' ? placement() : placement),
++    }
++    this.ctx.sidebarRight.openResourceIn(main, sideqaAddress(childId), options)
++  }
++
++  private listed(childId: SessionId): Promise<void> {
++    const { list } = this.ctx.sessions
++    if (list.getSnapshot().byId[childId] !== undefined) return Promise.resolve()
++    return new Promise((resolve) => {
++      const release = (): void => { unsubscribe(); this.waiting.delete(release); resolve() }
++      const unsubscribe = list.subscribe(() => {
++        if (list.getSnapshot().byId[childId] !== undefined) release()
++      })
++      this.waiting.add(release)
++    })
++  }
++
++  private closeOpenTabs(sessionId: SessionId): void {
++    const address = sideqaAddress(sessionId)
++    for (const entry of this.ctx.sidebarRight.openTabs.getSnapshot()) {
++      if (entry.contentId !== address) continue
++      this.ctx.sidebarRight.closeIn(entry.sessionId, entry.tabId)
++    }
++  }
++
++  private canAutoArchive(childId: SessionId, closingOwnerId: SessionId, closingTabId: string): boolean {
++    if (this.closed) return false
++    if (this.ctx.workspaces.list.getSnapshot().archivedSessionIds.includes(childId)) return false
++    if (this.ctx.sidebarRight.mounted.getSnapshot() === childId) return false
++    const row = this.ctx.sessions.list.getSnapshot().byId[childId]
++    if (row?.origin !== 'side' || row.running) return false
++    const address = sideqaAddress(childId)
++    return !this.ctx.sidebarRight.openTabs.getSnapshot().some(
++      entry => entry.contentId === address && !(entry.sessionId === closingOwnerId && entry.tabId === closingTabId),
++    )
++  }
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/client/guide.tsx b/packages/experimental/client-ui-side-qa/src/client/guide.tsx
+new file mode 100644
+index 0000000000..4e1f9c6965
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/client/guide.tsx
+@@ -0,0 +1,72 @@
++/** Right-Sidebar Start (guide) entry card and artwork for side Q&A. */
++import { useCallback, type ReactNode } from 'react'
++import type { ShortcutCatalogEntry, ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
++import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
++import { ShortcutKeys, type IconProps } from '@deepseek-ai/dsh-client-ui-primitives/client'
++import type { SidebarRightPlacement } from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
++import type { InjectFace, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
++import type { SessionId } from '@deepseek-ai/dsh-session/types'
++import css from './views.module.css'
++
++/** Global shortcut command identifier for opening a side Q&A session. */
++export const SIDEQA_SHORTCUT_ID = 'sideqa.new' as ShortcutCommandId
++
++/**
++ * Fixed-palette 36×36 blue question-bubble artwork for the right-Sidebar Start page card.
++ * @param props - canvas size and optional layout class supplied by the guide.
++ * @returns ornamental SVG hidden from assistive technology.
++ */
++export function SideqaGuideArtwork({ size = 36, className }: IconProps): ReactNode {
++  return (
++    <svg width={size} height={size} className={className} aria-hidden="true" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
++      <path
++        d="M7.5646 22.9322C6.2086 20.5832 5.7469 17.8234 6.2644 15.161C6.782 12.4986 8.2439 10.1128 10.3812 8.4428C12.5184 6.7729 15.187 5.9313 17.8955 6.0731C20.6041 6.2148 23.1703 7.3303 25.1216 9.2141C27.073 11.0982 28.278 13.6241 28.5146 16.3264C28.7512 19.0287 28.0033 21.7255 26.4089 23.9201C24.8144 26.1147 22.4808 27.6593 19.8376 28.2693C17.6308 28.7787 15.3324 28.6079 13.2398 27.7963C12.4113 27.4751 11.7162 26.8146 10.8434 26.6474C9.8202 26.4517 8.5713 26.9299 6.9883 28.2693"
++        stroke="#708FF8"
++        strokeWidth="2"
++      />
++      <path d="M15.2 14.3C15.2 13.0 16.2 12 17.5 12C18.8 12 19.8 13 19.8 14.2C19.8 15.2 19.2 15.8 18.3 16.4C17.6 16.9 17.2 17.4 17.2 18.4" stroke="#708FF8" strokeWidth="2" strokeLinecap="round" />
++      <circle cx="17.2" cy="21.3" r="1.1" fill="#708FF8" />
++    </svg>
++  )
++}
++
++/** Shortcut catalog observable and launcher injected into {@link SideqaGuideEntry}. */
++export interface SideqaGuideInjected {
++  readonly hooks: {
++    readonly shortcuts: ObservableSnapshot<readonly ShortcutCatalogEntry[]>
++  }
++  readonly openFromGuide: (sessionId: SessionId, placement: SidebarRightPlacement) => void
++}
++
++/**
++ * Right-Sidebar Start card that creates a blank side Q&A session in the guide's place.
++ * @param props - Session identity, guide copy, enclosing tab info, shortcut catalog selector, and launcher.
++ * @returns the Start page button with its effective shortcut keys.
++ */
++export function SideqaGuideEntry({
++  sessionId, kind, title, description, useTabInfo, useShortcuts, openFromGuide,
++}: PropsRuntime<'sidebar.right.tab.guide.entry'> & InjectFace<SideqaGuideInjected>): ReactNode {
++  const shortcut = useShortcuts(entries => entries.find(entry => entry.id === SIDEQA_SHORTCUT_ID))
++  const { tab } = useTabInfo()
++  const onPick = useCallback((): void => {
++    openFromGuide(sessionId, { replaceTab: tab.id })
++  }, [openFromGuide, sessionId, tab.id])
++  return (
++    <button
++      type="button"
++      className={css.guideEntry}
++      data-sidebar-right-guide-entry={kind}
++      aria-keyshortcuts={shortcut?.aria}
++      onClick={onPick}
++    >
++      <span className={css.guideIcon} aria-hidden="true">
++        <SideqaGuideArtwork size={description === undefined ? 22 : 26} />
++      </span>
++      <span className={css.guideText}>
++        <span className={css.guideTitle}>{title}</span>
++        {description !== undefined && <span className={css.guideDescription}>{description}</span>}
++      </span>
++      {shortcut !== undefined && shortcut.keys.length > 0 && <ShortcutKeys keys={shortcut.keys} />}
++    </button>
++  )
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/client/index.ts b/packages/experimental/client-ui-side-qa/src/client/index.ts
+new file mode 100644
+index 0000000000..0e1330e191
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/client/index.ts
+@@ -0,0 +1,22 @@
++/** Browser plugin: `/sideqa` creates a blank side Q&A Session in the right Sidebar. */
++import type { Context } from '@deepseek-ai/cordis'
++import type { SyncedConfig } from '@deepseek-ai/dsh-client-config/types'
++import remote from '@deepseek-ai/dsh-client-ui-side-qa/remote'
++import type { SideQaConfig } from '../types.ts'
++import { mountSideqa } from './mount.ts'
++
++export { inject } from './mount.ts'
++export type { SideqaPanelInjected, SideqaToastInjected } from './views.tsx'
++export type {} from './locales.ts'
++export type {} from './resource.ts'
++export type {} from '../types.ts'
++
++/**
++ * Mount the `sideQa` Remote and the side Q&A UI for this plugin's lifetime.
++ * @param ctx - Client root.
++ * @param config - synced plugin configuration.
++ * @returns the disposer that withdraws the UI, then the Remote.
++ */
++export async function apply(ctx: Context, config: SyncedConfig<SideQaConfig>): Promise<() => Promise<void>> {
++  return await mountSideqa(ctx, remote, config)
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/client/locales.ts b/packages/experimental/client-ui-side-qa/src/client/locales.ts
+new file mode 100644
+index 0000000000..7a5bcbc1ef
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/client/locales.ts
+@@ -0,0 +1,107 @@
++/** Localized `/sideqa` command, tab text, model selector, context bar, and operation feedback. */
++export const NS = 'sideqa'
++
++/** Chinese side Q&A copy. */
++export const zh = {
++  'title': '侧边提问',
++  'command': '侧边提问',
++  'command.description': '在右侧栏打开一个独立的侧边提问',
++  'guide.description': '开启独立侧边会话并在插件内切换模型',
++  'shortcut.noSession': '请先打开一个会话',
++  'loading': '正在打开侧边提问…',
++  'openFailed': '无法打开侧边提问',
++  'createFailed': '无法创建侧边提问，请稍后再试',
++  'createFromSideForbidden': '侧边会话内不能再创建侧边提问，请返回主会话后再试',
++  'createFromSubagentForbidden': '子代理会话内不能创建侧边提问，请返回主会话后再试',
++  'noSession': '当前没有打开的会话',
++  'defaultModelFallback': '配置的默认模型不可用，已回退到系统默认模型',
++  'workspaceAttachFailed': '侧边会话未能加入当前工作区',
++  'model.label': '模型',
++  'model.loading': '正在加载模型目录…',
++  'model.retry': '重试',
++  'model.unavailable': '模型目录不可用',
++  'model.switchFailed': '模型切换失败',
++  'model.switched': '模型已切换（下一轮生效）',
++  'model.nextTurn': '当前回合仍在运行，模型切换将在下一轮生效',
++  'model.defaultTag': '系统默认',
++  'model.effortDefault': '默认思考强度',
++  'context.label': '上下文',
++  'context.selection': '引用选区',
++  'context.file': '添加当前文件',
++  'context.filePlaceholder': '工作区相对路径，如 src/app.ts',
++  'context.fileAdd': '添加',
++  'context.fileInvalid': '请输入工作区内相对路径（不能是绝对路径或包含 ..）',
++  'context.emptySelection': '未检测到选中文本，请先选中页面文字',
++  'context.selectionAdded': '已添加选区',
++  'context.fileAdded': '已添加文件路径',
++  'context.truncated': '已截断',
++  'context.remove': '移除',
++  'context.hint': '上下文仅保存在当前页面内存，随提问发送并记录在会话日志中；刷新或关闭后清除',
++  'context.limitFiles': '已达到文件数量上限',
++  'context.selectionTag': '选区',
++  'context.fileTag': '文件',
++  'context.chars': '{n} 字符',
++  'context.envelopeTitle': '侧边提问上下文',
++}
++
++/** English side Q&A copy. */
++export const en: Record<keyof typeof zh, string> = {
++  'title': 'Side Q&A',
++  'command': 'Side Q&A',
++  'command.description': 'Open an independent side question in the right sidebar',
++  'guide.description': 'Start an independent side conversation and switch models in the plugin',
++  'shortcut.noSession': 'Open a session first',
++  'loading': 'Opening side Q&A…',
++  'openFailed': 'Could not open side Q&A',
++  'createFailed': 'Could not create the side Q&A session. Try again later.',
++  'createFromSideForbidden': 'Cannot create another side Q&A from a side session. Return to the main session and try again.',
++  'createFromSubagentForbidden': 'Cannot create a side Q&A from a subagent session. Return to the main session and try again.',
++  'noSession': 'No session is open',
++  'defaultModelFallback': 'The configured default model is unavailable; using the system default',
++  'workspaceAttachFailed': 'The side session could not join the current workspace',
++  'model.label': 'Model',
++  'model.loading': 'Loading model catalog…',
++  'model.retry': 'Retry',
++  'model.unavailable': 'Model catalog unavailable',
++  'model.switchFailed': 'Model switch failed',
++  'model.switched': 'Model switched (next turn)',
++  'model.nextTurn': 'This turn is still running; the model switch applies to the next turn',
++  'model.defaultTag': 'System default',
++  'model.effortDefault': 'Default reasoning effort',
++  'context.label': 'Context',
++  'context.selection': 'Quote selection',
++  'context.file': 'Add current file',
++  'context.filePlaceholder': 'Workspace-relative path, e.g. src/app.ts',
++  'context.fileAdd': 'Add',
++  'context.fileInvalid': 'Enter a workspace-relative path (not absolute, no ..)',
++  'context.emptySelection': 'No selected text detected. Select text on the page first.',
++  'context.selectionAdded': 'Selection added',
++  'context.fileAdded': 'File path added',
++  'context.truncated': 'truncated',
++  'context.remove': 'Remove',
++  'context.hint': 'Context stays in page memory only, is sent with the question into the session log, and is cleared on refresh',
++  'context.limitFiles': 'File limit reached',
++  'context.selectionTag': 'Selection',
++  'context.fileTag': 'File',
++  'context.chars': '{n} chars',
++  'context.envelopeTitle': 'Side Q&A context',
++}
++
++/** Japanese copy falls back to English. */
++export const ja = en
++/** Spanish copy falls back to English. */
++export const es = en
++/** French copy falls back to English. */
++export const fr = en
++/** German copy falls back to English. */
++export const de = en
++/** Russian copy falls back to English. */
++export const ru = en
++/** Portuguese copy falls back to English. */
++export const pt = en
++
++declare module '@deepseek-ai/dsh-client-ui-slots/client' {
++  interface LocaleNamespaceMap {
++    [NS]: keyof typeof zh
++  }
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/client/model-selector.tsx b/packages/experimental/client-ui-side-qa/src/client/model-selector.tsx
+new file mode 100644
+index 0000000000..f759527048
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/client/model-selector.tsx
+@@ -0,0 +1,136 @@
++/** Plugin-local session model selector: provider, model, and reasoning effort from `models.catalog`. */
++import type { ReactNode } from 'react'
++import type { ModelCatalog, ModelCatalogModel, ModelProviderGroup } from '@deepseek-ai/dsh-api-settings-controller/types'
++import type { ModelSelection } from '@deepseek-ai/dsh-api-remotes/client'
++import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
++import type { NS } from './locales.ts'
++import css from './views.module.css'
++
++/** Props of {@link ModelSelector}. */
++export interface ModelSelectorProps {
++  readonly catalog: ModelCatalog | null
++  readonly loading: boolean
++  readonly selecting: boolean
++  readonly error: string | null
++  readonly message: string | null
++  readonly running: boolean
++  readonly current: ModelSelection | undefined
++  readonly onRefresh: () => void
++  readonly onSelect: (selection: ModelSelection) => void
++  readonly t: PropsLocale<typeof NS>['t']
++}
++
++type Effort = NonNullable<ModelSelection['reasoningEffort']>
++
++function effortOf(value: string | undefined | null): Effort | undefined {
++  return value === undefined || value === null || value === '' ? undefined : value as Effort
++}
++
++function modelOf(catalog: ModelCatalog | null, provider: string, model: string): ModelCatalogModel | undefined {
++  return catalog?.groups.find(group => group.id === provider)?.models.find(entry => entry.id === model)
++}
++
++/**
++ * Render inline provider/model/effort selects. Selecting calls `sideQa.selectModel` on the
++ * side Session only without writing the deployment default; the embedded Conversation's own
++ * model seat stays synchronized through the same Session projection.
++ * @param props - catalog state, current selection, callbacks, and translator.
++ * @returns the model toolbar.
++ */
++export function ModelSelector({
++  catalog, loading, selecting, error, message, running, current, onRefresh, onSelect, t,
++}: ModelSelectorProps): ReactNode {
++  const provider = current?.provider ?? ''
++  const model = current?.model ?? ''
++  const reasoningEffort = effortOf(current?.reasoningEffort)
++  const selectedGroup = catalog?.groups.find(group => group.id === provider)
++  const selectedModel = modelOf(catalog, provider, model)
++  const efforts = selectedModel?.reasoning?.efforts ?? []
++  const disabled = loading || selecting || catalog === null
++
++  const pickModel = (group: ModelProviderGroup, next: ModelCatalogModel): void => {
++    const defaultEffort = effortOf(next.reasoning?.defaultEffort)
++    onSelect({ provider: group.id, model: next.id, ...(defaultEffort === undefined ? {} : { reasoningEffort: defaultEffort }) })
++  }
++
++  return (
++    <div className={css.modelBar} data-sideqa-model-bar="">
++      <span className={css.barLabel}>{t('model.label')}</span>
++      {catalog === null
++        ? (
++          <span className={css.statusText} role="status">
++            {loading ? t('model.loading') : `${t('model.unavailable')}${error === null ? '' : `: ${error}`}`}
++          </span>
++        )
++        : (
++          <>
++            <select
++              className={css.select}
++              aria-label={t('model.label')}
++              value={provider}
++              disabled={disabled}
++              onChange={(event) => {
++                const group = catalog.groups.find(candidate => candidate.id === event.currentTarget.value)
++                const next = group?.models[0]
++                if (group !== undefined && next !== undefined) pickModel(group, next)
++              }}
++            >
++              {provider === '' && <option value="">{t('model.defaultTag')}</option>}
++              {provider !== '' && selectedGroup === undefined && <option value={provider}>{provider}</option>}
++              {catalog.groups.map(group => (
++                <option key={group.id} value={group.id}>{group.name}</option>
++              ))}
++            </select>
++            <select
++              className={css.select}
++              aria-label={t('model.label')}
++              value={model}
++              disabled={disabled || selectedGroup === undefined}
++              onChange={(event) => {
++                const next = selectedGroup?.models.find(candidate => candidate.id === event.currentTarget.value)
++                if (selectedGroup !== undefined && next !== undefined) pickModel(selectedGroup, next)
++              }}
++            >
++              {model === '' && <option value="">{catalog.default.model}</option>}
++              {model !== '' && selectedModel === undefined && <option value={model}>{model}</option>}
++              {(selectedGroup?.models ?? []).map(entry => (
++                <option key={entry.id} value={entry.id}>{entry.name}</option>
++              ))}
++            </select>
++            {efforts.length > 0 && (
++              <select
++                className={css.select}
++                aria-label={t('model.effortDefault')}
++                value={reasoningEffort ?? ''}
++                disabled={disabled}
++                onChange={(event) => {
++                  if (provider === '' || model === '') return
++                  const next = effortOf(event.currentTarget.value)
++                  onSelect({ provider, model, ...(next === undefined ? {} : { reasoningEffort: next }) })
++                }}
++              >
++                <option value="">{t('model.effortDefault')}</option>
++                {efforts.map(effort => (
++                  <option key={effort.id} value={effort.id}>{effort.name}</option>
++                ))}
++              </select>
++            )}
++          </>
++        )}
++      <button type="button" className={css.textButton} onClick={onRefresh} disabled={loading}>
++        {t('model.retry')}
++      </button>
++      {catalog !== null && catalog.failures.length > 0 && (
++        <span className={css.warnText} title={catalog.failures.map(failure => `${failure.name}: ${failure.message}`).join('\n')}>
++          {catalog.failures.map(failure => failure.name).join(', ')}
++        </span>
++      )}
++      {(message ?? error) !== null && (
++        <span className={css.statusText} role={error === null ? 'status' : 'alert'}>
++          {message ?? `${t('model.unavailable')}: ${error ?? ''}`}
++        </span>
++      )}
++      {running && <span className={css.hintText}>{t('model.nextTurn')}</span>}
++    </div>
++  )
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/client/mount.ts b/packages/experimental/client-ui-side-qa/src/client/mount.ts
+new file mode 100644
+index 0000000000..e6be06cc46
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/client/mount.ts
+@@ -0,0 +1,214 @@
++/** Browser half: `/sideqa` creates a blank side Session in the right Sidebar through the `sideQa` Remote. */
++import type { Context } from '@deepseek-ai/cordis'
++import type { SyncedConfig } from '@deepseek-ai/dsh-client-config/types'
++import type {} from '@deepseek-ai/dsh-api-remotes/client'
++import type {} from '@deepseek-ai/dsh-api-session-controller/client'
++import type {} from '@deepseek-ai/dsh-api-settings-controller/types'
++import type {} from '@deepseek-ai/dsh-api-workspace-controller/client'
++import type {} from '@deepseek-ai/dsh-client-locale/client'
++import type {} from '@deepseek-ai/dsh-client-resources/client'
++import type {} from '@deepseek-ai/dsh-client-shortcuts/client'
++import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
++import type {} from '@deepseek-ai/dsh-client-ui-session/client'
++import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
++import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
++import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
++import type {} from '@deepseek-ai/dsh-client-ui-commands/client'
++import type {} from '@deepseek-ai/dsh-client-ui-session-panel/client'
++import type {} from '@deepseek-ai/dsh-client-ui-session-status/client'
++import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
++import { IconQueueOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
++import type { SessionId } from '@deepseek-ai/dsh-session/types'
++import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
++import type { SideQaConfig } from '../types.ts'
++import { SideqaControl } from './control.ts'
++import { SIDEQA_SHORTCUT_ID, SideqaGuideArtwork, SideqaGuideEntry, type SideqaGuideInjected } from './guide.tsx'
++import { de, en, es, fr, ja, NS, pt, ru, zh } from './locales.ts'
++import { parseSideqaAddress, SIDEQA_ADDRESS, sideqaAddress, sideqaResourceProvider } from './resource.ts'
++import { sideqaActivities, SideqaActivityIcon } from './section.tsx'
++import { SideqaPanel, SideqaTab, SideqaToast, type SideqaPanelInjected, type SideqaToastInjected } from './views.tsx'
++
++/** Services used by the side Q&A plugin; the UI also waits for the `sideQa`, `session`, and `models` Remotes. */
++export const inject = [
++  'remote', 'slots', 'locale', 'sessions', 'workspaces', 'resources', 'shortcuts',
++  'sidebarRight', 'sidebarRightTabs', 'commandUi',
++]
++
++/**
++ * Mount the `sideQa` Remote, then register the `/sideqa` command, shortcut, child resource,
++ * Sidebar tab, guide entry, close handler, Session panel activity, and panel body until release.
++ * @param ctx - Client root with Remote, Session, Workspace, resource, and right-Sidebar services.
++ * @param contribution - generated `sideQa` Remote definitions.
++ * @param config - synced plugin configuration.
++ * @returns the disposer that withdraws the UI, then the Remote.
++ */
++export async function mountSideqa(
++  ctx: Context,
++  contribution: TypertRemoteContribution,
++  config: SyncedConfig<SideQaConfig>,
++): Promise<() => Promise<void>> {
++  const disposeRemote = await ctx.remote.$mount(contribution)
++  const ui = ctx.inject(['remote.sideQa', 'remote.models', ...inject.slice(1)], scope =>
++    registerUi(scope, config))
++  try { await ui } catch (error) { await ui.dispose(); await disposeRemote(); throw error }
++  return async () => { await ui.dispose(); await disposeRemote() }
++}
++
++function registerUi(ctx: Context, config: SyncedConfig<SideQaConfig>): void {
++  const id = '@deepseek-ai/dsh-client-ui-side-qa'
++  ctx.effect(() => ctx.locale.register(NS, { zh, en, ja, es, fr, de, ru, pt }), 'side-qa: dictionaries')
++  const t = ctx.locale.bind(NS)
++  const control = new SideqaControl(ctx, config)
++  ctx.effect(() => () => { control.dispose() }, 'side-qa: in-flight operations')
++  const tabTitle = (): string => config.tabTitle.get() ?? t('title')
++
++  ctx.effect(() => ctx.commandUi.register({
++    name: 'sideqa',
++    label: () => t('command'),
++    description: () => t('command.description'),
++    icon: IconQueueOutlineRegular,
++    available: () => true,
++    ui: { kind: 'action', run: (session) => { control.create(session.sessionId) } },
++  }), 'side-qa: /sideqa command')
++
++  ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register({
++    name: 'shell.overlay',
++    id: 'sideqa.notice',
++    locale: NS,
++    inject: (): SideqaToastInjected => ({
++      hooks: { notice: control.notice },
++      dismiss: () => { control.dismiss() },
++    }),
++  }, SideqaToast)), 'side-qa: notices')
++
++  ctx.effect(() => ctx.resources.register(sideqaResourceProvider(ctx.sessions, {
++    isArchived: childId => ctx.workspaces.list.getSnapshot().archivedSessionIds.includes(childId),
++    onArchived: (childId) => { control.closeArchivedTab(childId) },
++  })), 'side-qa: child resources')
++
++  const defaultShortcut = { code: 'KeyJ', modifiers: ['primary', 'alt'] } as const
++  ctx.effect(() => ctx.shortcuts.register({
++    id: SIDEQA_SHORTCUT_ID,
++    label: () => t('title'),
++    aliases: ['side qa', 'sideqa', 'side question'],
++    regions: ['page', 'editable', 'terminal'],
++    modals: [],
++    // `dsh-client-shortcuts` restricts `web:linux` defaults to its three-combination browser set, so Linux Web leaves it unbound.
++    defaults: {
++      'desktop:macos': defaultShortcut,
++      'desktop:windows': defaultShortcut,
++      'desktop:linux': defaultShortcut,
++      'web:macos': defaultShortcut,
++      'web:windows': defaultShortcut,
++    },
++    resolve: ({ target: element }) => {
++      const target = ctx.sidebarRight.commandTarget(element)
++      if (target === undefined) return { status: 'blocked', reason: t('shortcut.noSession') }
++      return { status: 'handled', run: () => { control.createFromTarget(target) } }
++    },
++  }), 'side-qa: shortcut')
++
++  ctx.effect(() => ctx.sidebarRightTabs.register({
++    id,
++    kind: 'sideqa',
++    patterns: [`${SIDEQA_ADDRESS}**`],
++    canOpen: address => parseSideqaAddress(address) !== undefined,
++    title: () => tabTitle(),
++    keepMounted: config.keepMounted.get() ?? false,
++    guide: [{
++      id: 'new',
++      commandId: SIDEQA_SHORTCUT_ID,
++      order: 42,
++      title: () => tabTitle(),
++      description: () => t('guide.description'),
++      icon: SideqaGuideArtwork,
++    }],
++  }), 'side-qa: tab type')
++
++  ctx.effect(() => ctx.sidebarRight.registerCloseHandler('sideqa', (sessionId, tab) => {
++    control.closeTab(sessionId, tab)
++  }), 'side-qa: auto-archive unused on tab close')
++
++  ctx.effect(() => ctx.slots.inject('sidebar.right.tab.guide.entry', () => ctx.slots.register({
++    name: 'sidebar.right.tab.guide.entry',
++    key: id,
++    inject: (): SideqaGuideInjected => ({
++      hooks: { shortcuts: ctx.shortcuts.catalog },
++      openFromGuide: (sessionId, placement) => { control.create(sessionId, placement) },
++    }),
++  }, SideqaGuideEntry)), 'side-qa: Start page entry')
++
++  ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
++    name: 'sidebar.right.pane.tab',
++    key: id,
++    locale: NS,
++    children: { 'sideqa.panel': { kind: 'single', scope: 'session' } },
++  }, SideqaTab)), 'side-qa: tab body')
++
++  ctx.effect(() => ctx.slots.inject('sideqa.panel', () => ctx.slots.register({
++    name: 'sideqa.panel',
++    locale: NS,
++    inject: (): SideqaPanelInjected => ({
++      loadCatalog: () => control.loadCatalog(),
++      selectModel: request => control.selectModel(request),
++      readConfig: () => control.readConfig(),
++    }),
++  }, SideqaPanel)), 'side-qa: panel body')
++
++  ctx.effect(() => control.watchArchivedTabs(), 'side-qa: close archived tabs')
++  ctx.effect(() => ctx.slots.inject('conversation.session.panel.activity.icon', () => ctx.slots.register({
++    name: 'conversation.session.panel.activity.icon',
++    key: 'sideqa',
++  }, SideqaActivityIcon)), 'side-qa: activity icon')
++
++  ctx.inject(['uiSession', 'uiSession.sessionStatus', 'sessionPanelActivities'], (scope) => {
++    scope.effect(() => scope.sessionPanelActivities.register({
++      id: 'sideqa',
++      // After subagents (200) and side conversations (220), before shared tasks (250).
++      order: 225,
++      title: () => t('title'),
++      observe: (sessionId) => {
++        let cachedList: ReturnType<typeof ctx.sessions.list.getSnapshot> | undefined
++        let cachedStatus: ReturnType<typeof scope.uiSession.sessionStatus.getSnapshot> | undefined
++        let cachedWorkspaces: ReturnType<typeof ctx.workspaces.list.getSnapshot> | undefined
++        let cached: readonly ReturnType<typeof sideqaActivities>[number][] = []
++        const openHandlers = new Map<string, () => void>()
++        const openHandler = (childId: SessionId): () => void => {
++          const key = String(childId)
++          let handler = openHandlers.get(key)
++          if (handler === undefined) {
++            handler = () => { ctx.sidebarRight.openResource(sideqaAddress(childId), { kind: 'sideqa' }) }
++            openHandlers.set(key, handler)
++          }
++          return handler
++        }
++        return {
++          getSnapshot: () => {
++            const list = ctx.sessions.list.getSnapshot()
++            const status = scope.uiSession.sessionStatus.getSnapshot()
++            const workspaces = ctx.workspaces.list.getSnapshot()
++            if (list !== cachedList || status !== cachedStatus || workspaces !== cachedWorkspaces) {
++              cachedList = list
++              cachedStatus = status
++              cachedWorkspaces = workspaces
++              cached = sideqaActivities(
++                list.projectionsBySession, list.byId, status, sessionId, openHandler, workspaces.archivedSessionIds,
++              )
++            }
++            return cached
++          },
++          subscribe: (listener) => {
++            const offs = [
++              ctx.sessions.list.subscribe(listener),
++              scope.uiSession.sessionStatus.subscribe(listener),
++              ctx.workspaces.list.subscribe(listener),
++            ]
++            return () => {
++              for (const off of offs) off()
++            }
++          },
++        }
++      },
++    }), 'side-qa: Session panel activity')
++  })
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/client/resource.ts b/packages/experimental/client-ui-side-qa/src/client/resource.ts
+new file mode 100644
+index 0000000000..541a5b1ca0
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/client/resource.ts
+@@ -0,0 +1,101 @@
++/** Ordinary Session references owned by side Q&A Sidebar resources. */
++import type { ISessions, SessionReference } from '@deepseek-ai/dsh-api-session-controller/client'
++import type { ResourceProvider } from '@deepseek-ai/dsh-client-resources/client'
++import type { SessionId } from '@deepseek-ai/dsh-session/types'
++import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
++
++/** Resource prefix for a side Q&A session; the remainder is the encoded child Session identity. */
++export const SIDEQA_ADDRESS = 'dsh-resource://sideqa/session/'
++
++declare module '@deepseek-ai/dsh-api-session-controller/client' {
++  interface SessionReferenceSourceMap {
++    sideqa: unknown
++  }
++}
++
++declare module '@deepseek-ai/dsh-client-ui-slots/client' {
++  interface ResourceProtocolMap {
++    sideqa: SessionReference
++  }
++}
++
++/**
++ * Address a side Q&A child without retaining it.
++ * @param id - durable child Session identity.
++ * @returns canonical Sidebar resource address.
++ */
++export function sideqaAddress(id: SessionId): string {
++  return `${SIDEQA_ADDRESS}${encodeURIComponent(id)}`
++}
++
++/**
++ * Parse a Sidebar address at the resource input boundary.
++ * @param address - candidate resource address.
++ * @returns the child Session identity, or undefined for malformed or foreign addresses.
++ */
++export function parseSideqaAddress(address: string): SessionId | undefined {
++  if (!address.startsWith(SIDEQA_ADDRESS)) return undefined
++  const encoded = address.slice(SIDEQA_ADDRESS.length)
++  if (encoded === '' || /[/?#]/u.test(encoded)) return undefined
++  try {
++    return decodeURIComponent(encoded) as SessionId
++  } catch (_invalidEncoding) {
++    return undefined
++  }
++}
++
++/** Archive check and tab-close callback for {@link sideqaResourceProvider}. */
++export interface SideqaArchiveGuard {
++  readonly isArchived: (id: SessionId) => boolean
++  readonly onArchived: (id: SessionId) => void
++}
++
++/**
++ * Retain the side Q&A child Session with its `conversation` facet while its resource is mounted.
++ * Releasing never cancels the Host Agent. Acquisition failures and malformed addresses yield a failure frame.
++ * @param sessions - ordinary Session reference owner.
++ * @param archive - optional archive check that skips retaining archived children and closes their tabs.
++ * @returns the resource provider.
++ */
++export function sideqaResourceProvider(
++  sessions: Pick<ISessions, 'retain'>,
++  archive?: SideqaArchiveGuard,
++): ResourceProvider<'sideqa'> {
++  return {
++    protocol: 'sideqa',
++    async *open(address, { signal }) {
++      const id = parseSideqaAddress(address)
++      if (id === undefined) {
++        yield { ok: false, error: new RemoteError('gateway/bad-request', `sideqa: invalid resource address "${address}"`, {}) }
++        return
++      }
++      if (signal.aborted) return
++      if (archive?.isArchived(id) === true) {
++        queueMicrotask(() => {
++          if (!signal.aborted) archive.onArchived(id)
++        })
++        return
++      }
++      let reference: SessionReference
++      try {
++        reference = sessions.retain(id, { source: 'sideqa', facets: { conversation: true }, signal })
++      } catch (error) {
++        yield {
++          ok: false,
++          error: remoteErrorOf(error)
++            ?? new RemoteError('gateway/internal', error instanceof Error ? error.message : String(error), {}),
++        }
++        return
++      }
++      try {
++        yield { ok: true, value: reference }
++        await new Promise<void>((resolve) => {
++          if (signal.aborted) resolve()
++          else signal.addEventListener('abort', () => { resolve() }, { once: true })
++        })
++      } finally {
++        reference.release()
++      }
++    },
++  }
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/client/section.tsx b/packages/experimental/client-ui-side-qa/src/client/section.tsx
+new file mode 100644
+index 0000000000..92d0da5f98
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/client/section.tsx
+@@ -0,0 +1,68 @@
++/** Session panel activity projection and status icon for side Q&A children. */
++import type { ReactNode } from 'react'
++import type { SessionListState } from '@deepseek-ai/dsh-api-session-controller/client'
++import type { SessionPanelActivityItem } from '@deepseek-ai/dsh-client-ui-session-panel/client'
++import type { SessionStatus, SessionStatusSnapshot } from '@deepseek-ai/dsh-client-ui-session-status/client'
++import type { SessionId } from '@deepseek-ai/dsh-session/types'
++import type {} from '../types.ts'
++
++const NO_CHILDREN: readonly SessionId[] = []
++const WAITING_KINDS: ReadonlySet<string> = new Set(['approval', 'plan-review', 'question'])
++
++/** Resolve a side Q&A child's status dot state. */
++function sideqaDotState(status: SessionStatus | undefined, running: boolean): 'warning' | 'ongoing' | 'idle' {
++  if (status?.pendingInteraction !== undefined && WAITING_KINDS.has(status.pendingInteraction.kind)) return 'warning'
++  return (status?.running ?? running) ? 'ongoing' : 'idle'
++}
++
++/** Decorative 16px side Q&A glyph rendered in the Session island's keyed activity icon slot. */
++export function SideqaActivityIcon(): ReactNode {
++  return (
++    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
++      <path d="M2.7 7.9C2.7 5 5 2.9 7.9 2.9C10.8 2.9 13.1 5 13.1 7.8C13.1 10.6 10.9 12.7 8.1 12.7H4.8L2.8 14.2L2.7 7.9Z" stroke="currentColor" strokeWidth="1.4" />
++      <path d="M6.6 6.4C6.6 5.7 7.1 5.2 7.8 5.2C8.5 5.2 9 5.7 9 6.3C9 6.8 8.7 7.1 8.3 7.4C8 7.6 7.8 7.9 7.8 8.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
++      <circle cx="7.8" cy="10.2" r="0.8" fill="currentColor" />
++    </svg>
++  )
++}
++
++/**
++ * Project one Session's unarchived side Q&A children into `SessionPanelActivityItem` rows.
++ * @param projections - projection snapshots by Session.
++ * @param summaries - Session list rows by id.
++ * @param statuses - live Session statuses.
++ * @param sessionId - source Session id.
++ * @param openHandler - memoized open-handler resolver.
++ * @param archivedSessionIds - archived Session ids to omit.
++ * @returns one activity per resolved unarchived side Q&A child.
++ */
++export function sideqaActivities(
++  projections: SessionListState['projectionsBySession'],
++  summaries: SessionListState['byId'],
++  statuses: SessionStatusSnapshot,
++  sessionId: SessionId,
++  openHandler: (childId: SessionId) => () => void,
++  archivedSessionIds?: readonly SessionId[],
++): SessionPanelActivityItem[] {
++  const archived = archivedSessionIds === undefined ? undefined : new Set(archivedSessionIds)
++  const ids = projections[sessionId]?.values.sideQaSessions ?? NO_CHILDREN
++  const rows: SessionPanelActivityItem[] = []
++  for (const childId of ids) {
++    if (archived?.has(childId)) continue
++    const summary = summaries[childId]
++    if (summary === undefined) continue
++    const dot = sideqaDotState(statuses.get(childId), summary.running)
++    let status: SessionPanelActivityItem['status'] = 'done'
++    if (dot === 'warning') status = 'attention'
++    else if (dot === 'ongoing') status = 'running'
++    rows.push({
++      id: childId,
++      status,
++      text: summary.displayTitle,
++      time: summary.updatedAt,
++      action: { kind: 'goto', onClick: openHandler(childId) },
++      details: { title: summary.displayTitle },
++    })
++  }
++  return rows
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/client/views.module.css b/packages/experimental/client-ui-side-qa/src/client/views.module.css
+new file mode 100644
+index 0000000000..f5cbfe58b8
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/client/views.module.css
+@@ -0,0 +1,216 @@
++.root {
++  display: flex;
++  flex-direction: column;
++  width: 100%;
++  height: 100%;
++  min-width: 0;
++  min-height: 0;
++  background: var(--dsw-alias-bg-base);
++  isolation: isolate;
++}
++
++.notice {
++  margin: 0;
++  padding: 12px 16px;
++  color: var(--dsw-alias-label-secondary);
++  font-size: var(--dsh-content-font-size-secondary, 13px);
++}
++
++.panel {
++  display: flex;
++  flex-direction: column;
++  width: 100%;
++  height: 100%;
++  min-width: 0;
++  min-height: 0;
++}
++
++.controls {
++  display: flex;
++  flex-direction: column;
++  gap: 6px;
++  padding: 8px 12px;
++  border-bottom: 0.5px solid var(--dsw-alias-border-l3);
++  background: var(--dsw-alias-bg-layer-1);
++}
++
++.modelBar,
++.contextBar,
++.chips {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 6px;
++  align-items: center;
++  min-width: 0;
++}
++
++.barLabel {
++  color: var(--dsw-alias-label-secondary);
++  font-size: 12px;
++  white-space: nowrap;
++}
++
++.select {
++  height: 26px;
++  max-width: 170px;
++  padding: 0 6px;
++  border: 0.5px solid var(--dsw-alias-border-l4);
++  border-radius: var(--dsw-radius-sm, 6px);
++  background: transparent;
++  color: var(--dsw-alias-label-primary);
++  font-size: 12px;
++}
++
++.textButton,
++.actionButton {
++  height: 26px;
++  padding: 0 8px;
++  border: 0.5px solid var(--dsw-alias-border-l4);
++  border-radius: var(--dsw-radius-sm, 6px);
++  background: transparent;
++  color: var(--dsw-alias-label-primary);
++  font-size: 12px;
++  cursor: pointer;
++}
++
++.textButton:disabled,
++.actionButton:disabled {
++  opacity: 0.5;
++  cursor: default;
++}
++
++@media (hover: hover) {
++  .textButton:hover:not(:disabled),
++  .actionButton:hover:not(:disabled) {
++    background: var(--dsw-alias-interactive-bg-hover);
++  }
++}
++
++.statusText,
++.hintText,
++.warnText,
++.contextHint {
++  color: var(--dsw-alias-label-tertiary);
++  font-size: 11px;
++  line-height: 1.4;
++}
++
++.warnText {
++  color: var(--dsw-alias-state-warning-primary, var(--dsw-alias-label-secondary));
++}
++
++.fileForm {
++  display: flex;
++  gap: 4px;
++  align-items: center;
++  min-width: 0;
++}
++
++.fileInput {
++  width: 150px;
++  height: 26px;
++  padding: 0 8px;
++  border: 0.5px solid var(--dsw-alias-border-l4);
++  border-radius: var(--dsw-radius-sm, 6px);
++  outline: none;
++  background: transparent;
++  color: var(--dsw-alias-label-primary);
++  font-size: 12px;
++}
++
++.chip {
++  display: inline-flex;
++  gap: 4px;
++  align-items: center;
++  max-width: 100%;
++  padding: 2px 6px;
++  border: 0.5px solid var(--dsw-alias-border-l3);
++  border-radius: 999px;
++  background: var(--dsw-alias-bg-base);
++  color: var(--dsw-alias-label-primary);
++  font-size: 11px;
++}
++
++.chipKind {
++  color: var(--dsw-alias-label-tertiary);
++}
++
++.chipLabel {
++  overflow: hidden;
++  max-width: 220px;
++  white-space: nowrap;
++  text-overflow: ellipsis;
++}
++
++.chipRemove {
++  padding: 0 2px;
++  border: 0;
++  background: transparent;
++  color: var(--dsw-alias-label-tertiary);
++  font-size: 13px;
++  line-height: 1;
++  cursor: pointer;
++}
++
++.conversation {
++  flex: 1;
++  min-width: 0;
++  min-height: 0;
++}
++
++.guideEntry {
++  display: flex;
++  gap: 14px;
++  align-items: center;
++  box-sizing: border-box;
++  width: 100%;
++  min-height: 56px;
++  padding: 14px 20px;
++  color: var(--dsw-alias-label-primary);
++  font: inherit;
++  text-align: left;
++  background: var(--dsw-alias-bg-layer-1);
++  border: 0.5px solid var(--dsw-alias-border-l3);
++  border-radius: var(--dsl-guide-entry-radius, var(--dsw-radius-xl));
++  cursor: pointer;
++}
++
++@media (hover: hover) {
++  .guideEntry:hover {
++    background: var(--dsw-alias-interactive-bg-hover);
++  }
++}
++
++.guideIcon {
++  display: flex;
++  flex: none;
++  align-items: center;
++  justify-content: center;
++  width: 26px;
++  height: 26px;
++}
++
++.guideText {
++  display: flex;
++  flex: 1;
++  flex-direction: column;
++  gap: 3px;
++  min-width: 0;
++}
++
++.guideTitle {
++  overflow: hidden;
++  font-size: 14px;
++  line-height: 1.4;
++  white-space: nowrap;
++  text-overflow: ellipsis;
++}
++
++.guideDescription {
++  overflow: hidden;
++  color: var(--dsw-alias-label-tertiary);
++  font-size: 11px;
++  line-height: 1.4;
++  white-space: nowrap;
++  text-overflow: ellipsis;
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/client/views.tsx b/packages/experimental/client-ui-side-qa/src/client/views.tsx
+new file mode 100644
+index 0000000000..f1b167886c
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/client/views.tsx
+@@ -0,0 +1,436 @@
++/** The side Q&A tab: retained child reference, model toolbar, context bar, and embedded Conversation. */
++import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
++import type { ModelCatalog } from '@deepseek-ai/dsh-api-settings-controller/types'
++import type { ModelSelection } from '@deepseek-ai/dsh-api-remotes/client'
++import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
++import type { SessionId } from '@deepseek-ai/dsh-session/types'
++import { Toast } from '@deepseek-ai/dsh-client-ui-primitives/client'
++import type {} from '@deepseek-ai/dsh-client-ui-session/client'
++import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
++import type {} from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
++import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
++import type {} from '@deepseek-ai/dsh-agent'
++import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
++import type { ConversationViewsProps, WorkspaceSelectedHandler } from '@deepseek-ai/dsh-client-ui-conversation/client'
++import type { SideqaCatalogResult, SideqaNotice, SideqaRuntimeConfig } from './control.ts'
++import {
++  CONTEXT_END, CONTEXT_START, composeContextSubmission, scrubPersistedConversationContext, stripContextEnvelope,
++} from './context-persistence.ts'
++import { ModelSelector } from './model-selector.tsx'
++import type { NS } from './locales.ts'
++import css from './views.module.css'
++
++/** Fixed embedded Chat selection. */
++function SideqaChatView({ renderSlot }: ConversationViewsProps) {
++  return <>{renderSlot('conversation.session', { view: 'chat' })}</>
++}
++
++declare module '@deepseek-ai/dsh-client-ui-slots/client' {
++  interface SlotMap {
++    /** Replace the embedded child Conversation; receives its Session scope and no owner data. */
++    'sideqa.panel': { kind: 'single'; scope: 'session' }
++  }
++}
++
++/** A blank side Q&A session never shows the Hero; a pick resolves without adoption. */
++const ignoreWorkspacePick: WorkspaceSelectedHandler = () => Promise.resolve()
++
++/** Verbs injected into {@link SideqaPanel}. */
++export interface SideqaPanelInjected {
++  readonly loadCatalog: () => Promise<SideqaCatalogResult>
++  readonly selectModel: (request: ModelSelection & { readonly sessionId: SessionId }) => Promise<{ readonly ok: true } | { readonly ok: false; readonly message: string }>
++  readonly readConfig: () => SideqaRuntimeConfig
++}
++
++/**
++ * Bind a retained child reference around the shared Conversation, with loading and failure feedback.
++ * @param props - tab info, resource hook, Session scope provider, child slot renderer, and translator.
++ * @returns tab body element.
++ */
++export function SideqaTab({ useResource, useTabInfo, SessionProvider, renderSlot, t }:
++  PropsRuntime<'sidebar.right.pane.tab'> & PropsRenderSlots<'sideqa.panel'> & PropsLocale<typeof NS>) {
++  const { tab } = useTabInfo()
++  const resource = useResource<'sideqa'>(tab.contentId)
++  return <div className={css.root} data-sideqa="" data-sidebar-chat="">
++    {resource.value === undefined
++      ? <p className={css.notice} role={resource.status === 'failed' ? 'alert' : 'status'}>{t(resource.status === 'failed' ? 'openFailed' : 'loading')}</p>
++      : <SessionProvider session={resource.value}>{renderSlot('sideqa.panel', {})}</SessionProvider>}
++  </div>
++}
++
++// ---------------------------------------------------------------------------
++// Context envelope: workspace path plus bounded selection text in the draft.
++// ---------------------------------------------------------------------------
++
++interface ContextItem {
++  readonly id: number
++  readonly kind: 'selection' | 'file'
++  readonly label: string
++  readonly text: string
++  readonly truncated: boolean
++}
++
++function serializeEnvelope(items: readonly ContextItem[], t: PropsLocale<typeof NS>['t']): string {
++  const lines: string[] = [CONTEXT_START]
++  for (const item of items) {
++    if (item.kind === 'selection') {
++      const meta = [`${t('context.selectionTag')}`, `${t('context.chars').replace('{n}', String(item.text.length))}`]
++      if (item.truncated) meta.push(t('context.truncated'))
++      lines.push(`[${meta.join(' · ')}]`, item.text)
++    } else {
++      lines.push(`[${t('context.fileTag')}] ${item.label}`)
++    }
++  }
++  lines.push(CONTEXT_END)
++  return lines.join('\n')
++}
++
++function readBrowserSelection(): string {
++  const active = document.activeElement
++  if (active instanceof HTMLTextAreaElement || active instanceof HTMLInputElement) {
++    const start = active.selectionStart ?? 0
++    const end = active.selectionEnd ?? 0
++    if (end > start) return active.value.slice(start, end)
++  }
++  return window.getSelection()?.toString() ?? ''
++}
++
++function normalizeWorkspacePath(raw: string): string | undefined {
++  const path = raw.trim().replaceAll('\\', '/').replace(/^\.\//u, '')
++  if (path === '' || path.startsWith('/') || /^[A-Za-z]:\//u.test(path)) return undefined
++  const segments = path.split('/')
++  if (segments.some(segment => segment === '..' || segment === '')) return undefined
++  return path
++}
++
++/** Toast overlay inputs injected into {@link SideqaToast}. */
++export interface SideqaToastInjected {
++  readonly hooks: {
++    readonly notice: ObservableSnapshot<SideqaNotice | null>
++  }
++  readonly dismiss: () => void
++}
++
++/**
++ * Render the active outcome Toast in `shell.overlay`.
++ * @param props - notice hook, dismiss callback, and translator.
++ * @returns overlay element, or null while idle.
++ */
++export function SideqaToast({ useNotice, dismiss, t }:
++  PropsRuntime<'shell.overlay'> & InjectFace<SideqaToastInjected> & PropsLocale<typeof NS>): ReactNode {
++  const notice = useNotice(value => value)
++  if (notice === null) return null
++  return (
++    <Toast
++      key={notice.serial}
++      text={t(notice.key)}
++      {...(notice.tone === undefined ? {} : { tone: notice.tone })}
++      onDone={dismiss}
++    />
++  )
++}
++
++/**
++ * Render the model toolbar, context bar, and shared Conversation content for one side Q&A child.
++ * @param props - Session standard props, injected control verbs, factory renderer, and translator.
++ * @returns panel tree.
++ */
++export function SideqaPanel({
++  sessionId, useProjection, useSession, useInput, inputActions, renderFactorySlot, loadCatalog, selectModel, readConfig, t,
++}: PropsRuntime<'sideqa.panel'> & PropsRenderFactories & InjectFace<SideqaPanelInjected> & PropsLocale<typeof NS>): ReactNode {
++  const [catalog, setCatalog] = useState<ModelCatalog | null>(null)
++  const [catalogLoading, setCatalogLoading] = useState(false)
++  const [catalogError, setCatalogError] = useState<string | null>(null)
++  const [selecting, setSelecting] = useState(false)
++  const [modelMessage, setModelMessage] = useState<string | null>(null)
++  const [optimistic, setOptimistic] = useState<ModelSelection | undefined>(undefined)
++  const selectSeq = useRef(0)
++
++  const load = useCallback(async (): Promise<void> => {
++    setCatalogLoading(true)
++    setCatalogError(null)
++    const result = await loadCatalog()
++    setCatalogLoading(false)
++    if (result.ok) setCatalog(result.value)
++    else setCatalogError(result.message)
++  }, [loadCatalog])
++
++  useEffect(() => {
++    void load()
++  }, [load])
++
++  const projection = useProjection('modelSelection')
++  const projected = projection?.next ?? projection?.lastUsed ?? undefined
++  const running = useSession(snapshot => snapshot.running)
++
++  useEffect(() => {
++    if (optimistic === undefined || projected === undefined) return
++    if (projected.provider === optimistic.provider
++      && projected.model === optimistic.model
++      && projected.reasoningEffort === optimistic.reasoningEffort) {
++      setOptimistic(undefined)
++    }
++  }, [projected, optimistic])
++
++  const fallback = useMemo<ModelSelection | undefined>(() => {
++    if (catalog === null) return undefined
++    const effort = catalog.default.reasoningEffort
++    return {
++      provider: catalog.default.provider,
++      model: catalog.default.model,
++      ...(effort === undefined || effort === '' ? {} : { reasoningEffort: effort as NonNullable<ModelSelection['reasoningEffort']> }),
++    }
++  }, [catalog])
++  const current = projected ?? optimistic ?? fallback
++
++  const onSelectModel = useCallback((selection: ModelSelection): void => {
++    const seq = ++selectSeq.current
++    setSelecting(true)
++    setModelMessage(null)
++    void selectModel({ ...selection, sessionId }).then((result) => {
++      if (seq !== selectSeq.current) return
++      setSelecting(false)
++      if (!result.ok) {
++        setModelMessage(`${t('model.switchFailed')}: ${result.message}`)
++        return
++      }
++      setOptimistic(selection)
++      setModelMessage(t('model.switched'))
++    })
++  }, [selectModel, sessionId, t])
++
++  // Context bar state: items live only in this component until the message is submitted.
++  const [items, setItems] = useState<readonly ContextItem[]>([])
++  const itemsRef = useRef(items)
++  itemsRef.current = items
++  const draft = useInput(state => state.draft)
++  const phase = useInput(state => state.phase)
++  const draftRef = useRef(draft)
++  draftRef.current = draft
++  const phaseRef = useRef(phase)
++  phaseRef.current = phase
++  const submitLockRef = useRef(false)
++  const panelRef = useRef<HTMLDivElement | null>(null)
++  const nextContextId = useRef(1)
++  const [contextMessage, setContextMessage] = useState<string | null>(null)
++  const [filePath, setFilePath] = useState('')
++
++  const scrubPersisted = useCallback((): void => {
++    scrubPersistedConversationContext(sessionId)
++  }, [sessionId])
++
++  useEffect(() => {
++    if (phase === 'plain') submitLockRef.current = false
++  }, [phase])
++
++  const commitItems = useCallback((nextItems: readonly ContextItem[]): void => {
++    setItems(nextItems)
++    itemsRef.current = nextItems
++  }, [])
++
++  // Clear attached context after a successful send empties the draft, so it cannot leak into a later turn.
++  const previousDraftRef = useRef(draft)
++  useEffect(() => {
++    if (itemsRef.current.length > 0 && draft === '' && previousDraftRef.current !== '') {
++      itemsRef.current = []
++      setItems([])
++    }
++    previousDraftRef.current = draft
++  }, [draft])
++
++  /**
++   * Submit the current draft with the in-memory context envelope prepended.
++   * The envelope reaches the composer only for this synchronous submit attempt;
++   * the visible draft returns to the user's text and the persisted copy is scrubbed.
++   */
++  const submitWithContext = useCallback((): void => {
++    const base = stripContextEnvelope(draftRef.current)
++    if (itemsRef.current.length === 0 || phaseRef.current !== 'plain' || base.trim() === '') return
++    submitLockRef.current = true
++    const envelope = serializeEnvelope(itemsRef.current, t)
++    inputActions.setDraft(composeContextSubmission(envelope, base))
++    inputActions.submit()
++    inputActions.setDraft(base)
++    scrubPersisted()
++    queueMicrotask(scrubPersisted)
++  }, [inputActions, scrubPersisted, t])
++
++  // Capture the composer's Enter and primary Send gestures when context is attached, because the
++  // composer's store draft must never carry the selection envelope into persistent storage.
++  useEffect(() => {
++    const root = panelRef.current
++    if (root === null) return
++    const canSubmitWithContext = (): boolean => itemsRef.current.length > 0
++      && !submitLockRef.current
++      && phaseRef.current === 'plain'
++      && stripContextEnvelope(draftRef.current).trim() !== ''
++    const onKeyDown = (event: KeyboardEvent): void => {
++      if (event.key !== 'Enter') return
++      if (event.isComposing || event.keyCode === 229) return
++      if (event.altKey || (event.ctrlKey && event.metaKey) || event.shiftKey) return
++      if (event.getModifierState('AltGraph')) return
++      if (event.repeat) return
++      const target = event.target instanceof Element ? event.target : null
++      if (target === null || target.closest('[data-composer-input]') === null) return
++      if (document.querySelector('[data-trigger-menu]') !== null) return
++      if (!canSubmitWithContext()) return
++      event.preventDefault()
++      event.stopPropagation()
++      submitWithContext()
++    }
++    const onClick = (event: MouseEvent): void => {
++      const target = event.target instanceof Element ? event.target : null
++      const button = target?.closest('button[aria-busy]')
++      if (!(button instanceof HTMLButtonElement) || button.disabled) return
++      if (button.closest('[data-composer-card]') === null) return
++      if (!canSubmitWithContext()) return
++      event.preventDefault()
++      event.stopPropagation()
++      submitWithContext()
++    }
++    root.addEventListener('keydown', onKeyDown, true)
++    root.addEventListener('click', onClick, true)
++    return () => {
++      root.removeEventListener('keydown', onKeyDown, true)
++      root.removeEventListener('click', onClick, true)
++    }
++  }, [submitWithContext])
++
++  // Remove persisted envelopes left by older drafts and scrub any transient write around submission.
++  useEffect(() => {
++    scrubPersisted()
++    if (draftRef.current.includes(CONTEXT_START)) {
++      try {
++        inputActions.setDraft(stripContextEnvelope(draftRef.current))
++      } catch (_disposed) {
++        // The binding may already be released with the tab.
++      }
++      scrubPersisted()
++    }
++    const onPageHide = (): void => { scrubPersisted() }
++    window.addEventListener('pagehide', onPageHide)
++    window.addEventListener('beforeunload', onPageHide)
++    return () => {
++      window.removeEventListener('pagehide', onPageHide)
++      window.removeEventListener('beforeunload', onPageHide)
++      scrubPersisted()
++    }
++  }, [inputActions, scrubPersisted])
++
++  const addSelection = useCallback((): void => {
++    const config = readConfig()
++    if (!config.includeSelection) return
++    const raw = readBrowserSelection()
++    if (raw.trim() === '') {
++      setContextMessage(t('context.emptySelection'))
++      return
++    }
++    const truncated = raw.length > config.maxContextChars
++    const text = truncated ? raw.slice(0, config.maxContextChars) : raw
++    const item: ContextItem = {
++      id: nextContextId.current++,
++      kind: 'selection',
++      label: t('context.selectionTag'),
++      text,
++      truncated,
++    }
++    commitItems([...itemsRef.current, item])
++    setContextMessage(t('context.selectionAdded'))
++  }, [commitItems, readConfig, t])
++
++  const addFile = useCallback((): void => {
++    const config = readConfig()
++    if (!config.includeCurrentFile) return
++    const path = normalizeWorkspacePath(filePath)
++    if (path === undefined) {
++      setContextMessage(t('context.fileInvalid'))
++      return
++    }
++    if (itemsRef.current.filter(item => item.kind === 'file').length >= config.maxContextFiles) {
++      setContextMessage(t('context.limitFiles'))
++      return
++    }
++    const item: ContextItem = {
++      id: nextContextId.current++,
++      kind: 'file',
++      label: path,
++      text: path,
++      truncated: false,
++    }
++    commitItems([...itemsRef.current, item])
++    setFilePath('')
++    setContextMessage(t('context.fileAdded'))
++  }, [commitItems, filePath, readConfig, t])
++
++  const removeItem = useCallback((id: number): void => {
++    commitItems(itemsRef.current.filter(item => item.id !== id))
++    setContextMessage(null)
++  }, [commitItems])
++
++  const config = readConfig()
++
++  return (
++    <div ref={panelRef} className={css.panel} data-sideqa-panel="">
++      <div className={css.controls}>
++        <ModelSelector
++          catalog={catalog}
++          loading={catalogLoading}
++          selecting={selecting}
++          error={catalogError}
++          message={modelMessage}
++          running={running}
++          current={current}
++          onRefresh={() => { void load() }}
++          onSelect={onSelectModel}
++          t={t}
++        />
++        <div className={css.contextBar} data-sideqa-context-bar="">
++          <span className={css.barLabel}>{t('context.label')}</span>
++          {config.includeSelection && (
++            <button
++              type="button"
++              className={css.actionButton}
++              onPointerDown={(event) => { event.preventDefault() }}
++              onClick={addSelection}
++            >
++              {t('context.selection')}
++            </button>
++          )}
++          {config.includeCurrentFile && (
++            <form
++              className={css.fileForm}
++              onSubmit={(event) => { event.preventDefault(); addFile() }}
++            >
++              <input
++                className={css.fileInput}
++                value={filePath}
++                placeholder={t('context.filePlaceholder')}
++                aria-label={t('context.file')}
++                onChange={(event) => { setFilePath(event.currentTarget.value) }}
++              />
++              <button type="submit" className={css.actionButton}>{t('context.fileAdd')}</button>
++            </form>
++          )}
++          {contextMessage !== null && <span className={css.statusText} role="status">{contextMessage}</span>}
++        </div>
++        {items.length > 0 && (
++          <div className={css.chips}>
++            {items.map(item => (
++              <span key={item.id} className={css.chip}>
++                <span className={css.chipKind}>{item.kind === 'selection' ? t('context.selectionTag') : t('context.fileTag')}</span>
++                <span className={css.chipLabel}>{item.kind === 'selection' ? `${item.label} · ${t('context.chars').replace('{n}', String(item.text.length))}${item.truncated ? ` · ${t('context.truncated')}` : ''}` : item.label}</span>
++                <button type="button" className={css.chipRemove} aria-label={t('context.remove')} onClick={() => { removeItem(item.id) }}>×</button>
++              </span>
++            ))}
++          </div>
++        )}
++        <div className={css.contextHint}>{t('context.hint')}</div>
++      </div>
++      <div className={css.conversation}>
++        {renderFactorySlot('conversation.content', { variant: 'embedded', phase: 'active', hero: false, onWorkspaceSelected: ignoreWorkspacePick }, {
++          slots: { views: SideqaChatView },
++        })}
++      </div>
++    </div>
++  )
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/css-modules.d.ts b/packages/experimental/client-ui-side-qa/src/css-modules.d.ts
+new file mode 100644
+index 0000000000..31a4a4cc29
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/css-modules.d.ts
+@@ -0,0 +1,5 @@
++/** CSS Modules compiled into the browser bundle. */
++declare module '*.module.css' {
++  const classes: Record<string, string>
++  export default classes
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/index.ts b/packages/experimental/client-ui-side-qa/src/index.ts
+new file mode 100644
+index 0000000000..2751837166
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/index.ts
+@@ -0,0 +1,327 @@
++/**
++ * Host half of the side Q&A plugin: creates blank `origin: 'side'` child
++ * Sessions under a source Session, records them on the source through a
++ * projection, applies configured default model selection, and archives unused
++ * children when their last tab closes.
++ */
++import { randomUUID } from 'node:crypto'
++import { Context, FiberState, Service, type Fiber } from '@deepseek-ai/cordis'
++import z from '@deepseek-ai/schemastery'
++import type { Agent, AgentSetup, ModelSelection } from '@deepseek-ai/dsh-agent'
++import type {} from '@deepseek-ai/dsh-agent-default-model'
++import type {} from '@deepseek-ai/dsh-agent-preset-registry'
++import type {} from '@deepseek-ai/dsh-api-session-controller'
++import { brandString } from '@deepseek-ai/dsh-brand'
++import type { ReasoningEffortId } from '@deepseek-ai/dsh-llm'
++import type { Session, SessionId } from '@deepseek-ai/dsh-session'
++import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
++import type {} from '@deepseek-ai/dsh-session-title'
++import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
++import type {} from '@deepseek-ai/dsh-workspace'
++import { archiveUnusedSideQaSession } from './archive.ts'
++import { recordSideQaSession, sideQaSessionsProjection, type SideQaSessionsState } from './projection.ts'
++import type {
++  SideQaArchiveUnusedRequest,
++  SideQaArchiveUnusedValue,
++  SideQaConfig,
++  SideQaCreateRequest,
++  SideQaCreateValue,
++  SideQaSelectModelRequest,
++  SideQaSelectModelValue,
++} from './types.ts'
++
++export type {} from './types.ts'
++
++const DEFAULT_TITLE_PREFIX = 'Side Q&A'
++
++declare module '@deepseek-ai/cordis' {
++  interface Context {
++    /** Host half of the side Q&A plugin; its methods are the `sideQa` Remote namespace. */
++    sideQa: SideQaController
++  }
++}
++
++/** Normalize a configured or requested title prefix. */
++function titlePrefixOf(value: string | undefined): string {
++  const trimmed = value?.trim()
++  return trimmed === undefined || trimmed === '' ? DEFAULT_TITLE_PREFIX : trimmed
++}
++
++/**
++ * Host side Q&A controller. Creates a blank child Session with `origin: 'side'`
++ * and `parentSession`, attaches it to the source Workspace, records it on the
++ * source for the Session panel, and exposes `create` and `archiveUnused` over
++ * the generated `sideQa` Remote namespace.
++ */
++export default class SideQaController extends TypertRemoteService {
++  static inject = [
++    'agents', 'agentDefaultModel', 'llm', 'sessions', 'sessionController',
++    'sessionProjections', 'sessionQuery', 'workspaceRegistry',
++  ]
++
++  static Config = z.object({
++    tabTitle: z.string().default(DEFAULT_TITLE_PREFIX).volatile(),
++    defaultProvider: z.string().default('').volatile(),
++    defaultModel: z.string().default('').volatile(),
++    defaultReasoningEffort: z.string().default('').volatile(),
++    includeSelection: z.boolean().default(true).volatile(),
++    includeCurrentFile: z.boolean().default(true).volatile(),
++    maxContextFiles: z.number().min(1).default(5).volatile(),
++    maxContextChars: z.number().min(1).default(8000).volatile(),
++    keepMounted: z.boolean().default(false).volatile(),
++    autoArchiveUnused: z.boolean().default(true).volatile(),
++  })
++
++  private readonly ownerFiber: Fiber
++  private projection!: ProjectionHandle<SideQaSessionsState>
++
++  /**
++   * @param ctx - Host context carrying Agent, model, Session, query, and Workspace services.
++   * @param config - live plugin configuration shared with the Client face.
++   */
++  constructor(ctx: Context, private readonly config: SideQaConfig) {
++    super(ctx, 'sideQa', { namespace: 'sideQa' })
++    this.ownerFiber = ctx.fiber
++  }
++
++  protected async [Service.init](): Promise<void> {
++    const ctx = this.ctx
++    let projection!: ProjectionHandle<SideQaSessionsState>
++    const stateOwner = ctx.plugin({
++      name: 'side-qa-projection',
++      apply: async (scope: Context) => {
++        projection = await scope.sessionProjections.register(sideQaSessionsProjection)
++      },
++    })
++    await stateOwner
++    this.ownerFiber.assertActive()
++    this.projection = projection
++    ctx.effect(function* () {
++      yield stateOwner.dispose
++    }, 'side-qa: release sideQaSessions projection')
++  }
++
++  /**
++   * Create one blank side Q&A Session under the source Session with no seed.
++   * @param request - source Session and optional title prefix.
++   * @returns the created child Session identity and non-fatal setup warnings.
++   */
++  @Remote('create')
++  async create(request: SideQaCreateRequest): Promise<SideQaCreateValue> {
++    if (this.ownerFiber.state !== FiberState.ACTIVE) {
++      throw new RemoteError('gateway/cancelled', 'sideQa service is unloading', {})
++    }
++    const ctx = this.ctx
++    const parent = await this.resolveParent(request.parentSession)
++    const { header } = parent
++    if (header.origin === 'subagent') {
++      throw new RemoteError('gateway/bad-request', 'a subagent Session cannot own a side Q&A session', {})
++    }
++    if (header.origin === 'side') {
++      throw new RemoteError('gateway/bad-request', 'a side Session cannot own another side Q&A session', {})
++    }
++    const cwd = header.cwd
++    if (cwd === undefined || cwd === '') {
++      throw new RemoteError('gateway/bad-request', 'the source Session has no working directory', {})
++    }
++
++    const sessionId = brandString<SessionId>(`session-${randomUUID()}`)
++    const initialTitle = this.initialTitle(parent, request.titlePrefix)
++    const presets = ctx.get('agentPresets')
++    let agentPreset: string | undefined
++    let mountPreset: ((agentCtx: Context, agent: Agent) => Promise<void>) | undefined
++    if (presets !== undefined) {
++      const resolved = await presets.resolve(undefined)
++      agentPreset = resolved.id
++      mountPreset = async (agentCtx) => { await presets.mount(agentCtx, resolved.id) }
++    }
++
++    const configured = this.configuredSelection()
++    let selection: ModelSelection | undefined
++    let defaultModelError: string | undefined
++    if (configured.kind === 'invalid') {
++      defaultModelError = configured.message
++      ctx.logger.warn(`side-qa: ${configured.message}`)
++    } else if (configured.kind === 'selection') {
++      try {
++        await ctx.llm.resolveCallConfig(configured.selection)
++        selection = configured.selection
++      } catch (error) {
++        defaultModelError = `default model "${configured.selection.provider}/${configured.selection.model}" is unavailable: ${errorMessage(error)}`
++        ctx.logger.warn(`side-qa: ${defaultModelError}`)
++      }
++    }
++
++    const setup: AgentSetup = async (agentCtx, agent) => {
++      if (mountPreset !== undefined) await mountPreset(agentCtx, agent)
++      applyInitialTitle(agentCtx, agent, initialTitle)
++      if (selection !== undefined) agent.model.select(selection)
++    }
++
++    const created = await ctx.agents.create({
++      sessionId,
++      agentOptions: this.agentOptions(),
++      meta: {
++        cwd,
++        origin: 'side',
++        parentSession: header.id,
++        ...(agentPreset === undefined ? {} : { agentPreset }),
++      },
++      setup,
++    })
++    const child = created.agent
++
++    let workspaceAttachError: string | undefined
++    try {
++      const workspace = ctx.workspaceRegistry.list().find(candidate => candidate.sessionIds.includes(header.id))
++        ?? await ctx.workspaceRegistry.resolveByPath(cwd)
++      if (workspace !== undefined) {
++        await workspace.attachSession(child.id)
++        // attachSession prepends; keep the side child after its source so a fresh client restores the main Session.
++        await workspace.insertSessionBefore(child.id)
++      }
++    } catch (error) {
++      workspaceAttachError = errorMessage(error)
++      ctx.logger.warn(`side-qa: attaching side session "${child.id}" to its Workspace failed: ${workspaceAttachError}`)
++    }
++
++    recordSideQaSession(parent, child.session.header)
++    ctx.logger.info(`side-qa: created blank side session "${child.id}" under "${header.id}"`)
++    return {
++      sessionId: child.id,
++      ...(defaultModelError === undefined ? {} : { defaultModelError }),
++      ...(workspaceAttachError === undefined ? {} : { workspaceAttachError }),
++    }
++  }
++
++  /**
++   * Silently archive a side Q&A Session when it has no usage event in its log.
++   * @param request - the side Session whose last visible tab closed.
++   * @returns whether the Host archived it.
++   */
++  @Remote('archiveUnused')
++  archiveUnused(request: SideQaArchiveUnusedRequest): Promise<SideQaArchiveUnusedValue> {
++    if (this.ownerFiber.state !== FiberState.ACTIVE) {
++      return Promise.reject(new RemoteError('gateway/cancelled', 'sideQa service is unloading', {}))
++    }
++    return archiveUnusedSideQaSession(this.ctx, request.sessionId)
++  }
++
++  /**
++   * Record a plugin-local model selection on one side Session. Unlike the
++   * generic `session.selectModel` Remote, this never writes the deployment
++   * default, so no failure path can leave the global default on the side model.
++   * @param request - side Session identity and requested route/effort.
++   * @returns the normalized selection recorded on the side Session.
++   */
++  @Remote('selectModel')
++  async selectModel(request: SideQaSelectModelRequest): Promise<SideQaSelectModelValue> {
++    if (this.ownerFiber.state !== FiberState.ACTIVE) {
++      throw new RemoteError('gateway/cancelled', 'sideQa service is unloading', {})
++    }
++    const provider = request.provider.trim()
++    const model = request.model.trim()
++    const effort = request.reasoningEffort?.trim() ?? ''
++    if (provider === '' || model === '') {
++      throw new RemoteError('gateway/bad-request', 'provider and model are required', {})
++    }
++    const resolved = await this.ctx.sessionController.resolveAgent(request.sessionId)
++    if ('error' in resolved) throw resolved.error
++    const agent = resolved.agent
++    if (agent.session.header.origin !== 'side') {
++      throw new RemoteError('gateway/bad-request', 'sideQa.selectModel only accepts side Q&A sessions', {})
++    }
++    const selected: ModelSelection = {
++      provider,
++      model,
++      ...(effort === '' ? {} : { reasoningEffort: brandString<ReasoningEffortId>(effort) }),
++    }
++    let available: boolean
++    try {
++      available = await this.ctx.llm.isModelInCatalog(provider, model)
++    } catch (error) {
++      throw new RemoteError('session/model-unavailable', errorMessage(error), { provider, model })
++    }
++    if (!available) {
++      throw new RemoteError('session/model-unavailable', 'Select an available model before sending a message.', {
++        provider,
++        model,
++      })
++    }
++    try {
++      await this.ctx.llm.resolveCallConfig(selected)
++    } catch (error) {
++      throw new RemoteError('session/model-unavailable', errorMessage(error), { provider, model })
++    }
++    agent.model.select(selected)
++    return { selected: { provider, model, ...(effort === '' ? {} : { reasoningEffort: effort }) } }
++  }
++
++  private async resolveParent(sessionId: SessionId): Promise<Session> {
++    const resident = this.ctx.sessions.get(sessionId)
++    if (resident !== undefined) return resident
++    const resolved = await this.ctx.sessionController.resolveAgent(sessionId)
++    if ('error' in resolved) throw resolved.error
++    return resolved.agent.session
++  }
++
++  private initialTitle(parent: Session, requestedPrefix: string | undefined): string {
++    const prefix = titlePrefixOf(requestedPrefix ?? this.config.tabTitle.get())
++    const archived = new Set<SessionId>(this.ctx.workspaceRegistry.archivedSessionIds)
++    const siblings = new Set<SessionId>(this.projection.stateOf(parent).ids)
++    for (const resident of this.ctx.sessions.list()) {
++      if (resident.header.origin === 'side' && resident.header.parentSession === parent.id && !archived.has(resident.id)) {
++        siblings.add(resident.id)
++      }
++    }
++    return siblings.size === 0 ? prefix : `${prefix} (${siblings.size})`
++  }
++
++  private configuredSelection():
++    | { readonly kind: 'none' }
++    | { readonly kind: 'selection'; readonly selection: ModelSelection }
++    | { readonly kind: 'invalid'; readonly message: string } {
++    const provider = this.config.defaultProvider.get() ?? ''
++    const model = this.config.defaultModel.get() ?? ''
++    const effort = this.config.defaultReasoningEffort.get() ?? ''
++    if (provider === '' && model === '') return { kind: 'none' }
++    if (provider === '' || model === '') {
++      return { kind: 'invalid', message: 'defaultProvider and defaultModel must be configured together' }
++    }
++    return {
++      kind: 'selection',
++      selection: {
++        provider,
++        model,
++        ...(effort === '' ? {} : { reasoningEffort: brandString<ReasoningEffortId>(effort) }),
++      },
++    }
++  }
++
++  private agentOptions() {
++    const defaults = this.ctx.agentDefaultModel
++    return {
++      get provider() { return defaults.currentSelection().provider },
++      get model() { return defaults.currentSelection().model },
++      get reasoningEffort() { return defaults.currentSelection().reasoningEffort },
++    }
++  }
++}
++
++function errorMessage(error: unknown): string {
++  return error instanceof Error ? error.message : String(error)
++}
++
++/** Append or rename the child's initial title before publication. */
++function applyInitialTitle(agentCtx: Context, agent: Agent, title: string): void {
++  const titles = agentCtx.get('sessionTitle')
++  if (titles === undefined) {
++    agent.session.append('session/title', { title, messageSeqs: [], source: { kind: 'user' } })
++    return
++  }
++  try {
++    titles.rename(agent.session, title)
++  } catch (error) {
++    agentCtx.logger.warn(`side-qa: initial title for "${agent.session.id}" rejected: ${errorMessage(error)}`)
++  }
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/projection.ts b/packages/experimental/client-ui-side-qa/src/projection.ts
+new file mode 100644
+index 0000000000..076cb7b242
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/projection.ts
+@@ -0,0 +1,56 @@
++/** The source Session's list of side Q&A conversations, folded from its own linked records. */
++import { z } from 'zod'
++import { brandString } from '@deepseek-ai/dsh-brand'
++import { appendPluginRecord, pluginRecordOf } from '@deepseek-ai/dsh-session-store'
++import type { Session, SessionEvent, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
++import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
++import type { SideQaLinkedRecord, SideQaLinkedRecordType } from './types.ts'
++
++/** The record name; one constant so the writer and the fold agree. */
++export const LINKED_RECORD: SideQaLinkedRecordType = 'plugin:client-ui-side-qa/linked'
++
++/** Host fold state: the Session the records must name as their source, and the child ids found. */
++export interface SideQaSessionsState {
++  readonly self: SessionId
++  readonly ids: readonly SessionId[]
++}
++
++const sessionIdSchema = z.string().min(1).transform(value => brandString<SessionId>(value))
++const recordSchema: z.ZodType<SideQaLinkedRecord> = z.object({
++  sourceId: sessionIdSchema,
++  childId: sessionIdSchema,
++  childCreatedAt: z.number(),
++}).strict()
++const stateSchema: z.ZodType<SideQaSessionsState> = z.object({
++  self: sessionIdSchema,
++  ids: z.array(sessionIdSchema),
++}).strict()
++
++/** Side Q&A children a Session created, in creation order; inherited records naming another source are skipped. */
++export const sideQaSessionsProjection = {
++  key: 'sideQaSessions',
++  stateVersion: 1,
++  stateSchema,
++  init: (header: SessionHeader): SideQaSessionsState => ({ self: header.id, ids: [] }),
++  apply: (state: SideQaSessionsState, event: SessionEvent): SideQaSessionsState => {
++    const record = pluginRecordOf(event)
++    if (record?.type !== LINKED_RECORD) return state
++    const parsed = recordSchema.safeParse(record.data)
++    if (!parsed.success || parsed.data.sourceId !== state.self || state.ids.includes(parsed.data.childId)) return state
++    return { ...state, ids: [...state.ids, parsed.data.childId] }
++  },
++  wire: { viewSchema: z.array(sessionIdSchema), view: (state: SideQaSessionsState): SessionId[] => [...state.ids] },
++} satisfies ProjectionDefinition<'sideQaSessions', SideQaSessionsState>
++
++/**
++ * Record a side Q&A child on its source Session.
++ * @param source - resident source Session.
++ * @param child - created side Session header.
++ */
++export function recordSideQaSession(source: Session, child: SessionHeader): void {
++  appendPluginRecord(source, LINKED_RECORD, {
++    sourceId: source.id,
++    childId: child.id,
++    childCreatedAt: child.createdAt,
++  })
++}
+diff --git a/packages/experimental/client-ui-side-qa/src/types.ts b/packages/experimental/client-ui-side-qa/src/types.ts
+new file mode 100644
+index 0000000000..9df44cbe02
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/src/types.ts
+@@ -0,0 +1,99 @@
++/**
++ * Types both faces of the side Q&A plugin share: live configuration, the
++ * `sideQa` Remote requests and values, and the source Session's record and
++ * projection of side Q&A sessions it created. Types only.
++ */
++import type { Volatile } from '@deepseek-ai/cordis'
++import type { SessionId } from '@deepseek-ai/dsh-session/types'
++
++/**
++ * Live configuration shared by the Host and Client faces. Every field is
++ * volatile so the browser receives it through its synced Config; no API key
++ * or credential ever lives here (credentials stay in dsh settings).
++ */
++export interface SideQaConfig {
++  /** Right-Sidebar tab title and the prefix of child Session initial titles. */
++  tabTitle: Volatile<string>
++  /** Provider route for new side sessions; empty follows dsh's default model. */
++  defaultProvider: Volatile<string>
++  /** Model id for new side sessions; empty follows dsh's default model. */
++  defaultModel: Volatile<string>
++  /** Reasoning effort for new side sessions; empty follows the adapter default. */
++  defaultReasoningEffort: Volatile<string>
++  /** Whether the ContextBar may attach browser text selections. */
++  includeSelection: Volatile<boolean>
++  /** Whether the ContextBar offers the current-file path input. */
++  includeCurrentFile: Volatile<boolean>
++  /** Maximum files attached to one side question. */
++  maxContextFiles: Volatile<number>
++  /** Maximum characters of attached selection text; longer text is truncated. */
++  maxContextChars: Volatile<number>
++  /** Whether the right-Sidebar tab body stays mounted while hidden. */
++  keepMounted: Volatile<boolean>
++  /** Whether closing the last tab archives a side session that has no usage event. */
++  autoArchiveUnused: Volatile<boolean>
++}
++
++/** `sideQa.create` request: the main Session that owns the new side conversation. */
++export interface SideQaCreateRequest {
++  readonly parentSession: SessionId
++  readonly titlePrefix?: string
++}
++
++/** `sideQa.create` value: the created blank side Session and any non-fatal setup warnings. */
++export interface SideQaCreateValue {
++  readonly sessionId: SessionId
++  readonly defaultModelError?: string
++  readonly workspaceAttachError?: string
++}
++
++/** `sideQa.archiveUnused` request: the side Session whose last tab closed. */
++export interface SideQaArchiveUnusedRequest {
++  readonly sessionId: SessionId
++}
++
++/** `sideQa.archiveUnused` value: whether the Host archived the unused side Session. */
++export interface SideQaArchiveUnusedValue {
++  readonly archived: boolean
++}
++
++/** Plain model selection carried over the plugin's own Remote. */
++export interface SideQaModelSelection {
++  readonly provider: string
++  readonly model: string
++  readonly reasoningEffort?: string
++}
++
++/** `sideQa.selectModel` request: one side Session and its plugin-local model selection. */
++export interface SideQaSelectModelRequest extends SideQaModelSelection {
++  readonly sessionId: SessionId
++}
++
++/** `sideQa.selectModel` value: the normalized selection recorded on the side Session. */
++export interface SideQaSelectModelValue {
++  readonly selected: SideQaModelSelection
++}
++
++/** Record name under which a source Session keeps each side Q&A child created from it. */
++export type SideQaLinkedRecordType = 'plugin:client-ui-side-qa/linked'
++
++/** One side Q&A child recorded on its source Session. */
++export interface SideQaLinkedRecord {
++  readonly sourceId: SessionId
++  readonly childId: SessionId
++  readonly childCreatedAt: number
++}
++
++declare module '@deepseek-ai/dsh-session/types' {
++  interface PluginRecordMap {
++    /** A side Q&A conversation created from the Session carrying the record. */
++    'plugin:client-ui-side-qa/linked': SideQaLinkedRecord
++  }
++}
++
++declare module '@deepseek-ai/dsh-session-projection/types' {
++  interface SessionProjectionMap {
++    /** The Session's own side Q&A conversations in creation order, excluding inherited records. */
++    sideQaSessions: SessionId[]
++  }
++}
+diff --git a/packages/experimental/client-ui-side-qa/tests/context-persistence.client.spec.ts b/packages/experimental/client-ui-side-qa/tests/context-persistence.client.spec.ts
+new file mode 100644
+index 0000000000..3d30e289d9
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/tests/context-persistence.client.spec.ts
+@@ -0,0 +1,97 @@
++/** Persisted Conversation drafts never retain side Q&A context envelopes after scrubbing. */
++import { describe, expect, it } from 'vitest'
++import type { SessionId } from '@deepseek-ai/dsh-session/types'
++import {
++  CONTEXT_START,
++  composeContextSubmission,
++  scrubPersistedConversationContext,
++  stripContextEnvelope,
++  type ContextStorage,
++} from '../src/client/context-persistence.ts'
++
++const SESSION = 'session-side-qa-test' as SessionId
++const KEY = `dsh.conversation.${SESSION}`
++const ENVELOPE = `${CONTEXT_START}\n[选区 · 6 字符]\nSECRET\n[文件] src/app.ts\n</side-qa-context>`
++
++function memoryStorage(initial: Record<string, string> = {}): ContextStorage & { readonly map: Map<string, string> } {
++  const map = new Map(Object.entries(initial))
++  return {
++    map,
++    getItem: (key) => map.get(key) ?? null,
++    setItem: (key, value) => { map.set(key, value) },
++    removeItem: (key) => { map.delete(key) },
++  }
++}
++
++describe('stripContextEnvelope', () => {
++  it('removes the envelope while keeping user text before and after it', () => {
++    expect(stripContextEnvelope(`${ENVELOPE}\n\nMY_QUESTION`)).toBe('MY_QUESTION')
++    expect(stripContextEnvelope(`BEFORE\n\n${ENVELOPE}\n\nAFTER`)).toBe('BEFORE\n\nAFTER')
++  })
++
++  it('leaves plain drafts intact without inventing content', () => {
++    expect(stripContextEnvelope('  plain question  ')).toBe('plain question')
++  })
++})
++
++describe('composeContextSubmission', () => {
++  it('joins an in-memory envelope with the user question only at submit time', () => {
++    expect(composeContextSubmission(ENVELOPE, 'MY_QUESTION')).toBe(`${ENVELOPE}\n\nMY_QUESTION`)
++  })
++
++  it('drops any legacy envelope already present in the draft before prepending', () => {
++    expect(composeContextSubmission(ENVELOPE, `${ENVELOPE}\n\nMY_QUESTION`)).toBe(`${ENVELOPE}\n\nMY_QUESTION`)
++  })
++
++  it('keeps the envelope when the draft is empty', () => {
++    expect(composeContextSubmission(ENVELOPE, '')).toBe(ENVELOPE)
++  })
++})
++
++describe('scrubPersistedConversationContext', () => {
++  it('rewrites a persisted draft to remove selection text while preserving the question', () => {
++    const storage = memoryStorage({
++      [KEY]: JSON.stringify({
++        draft: { text: `${ENVELOPE}\n\nMY_QUESTION`, references: [] },
++        view: null,
++        viewRequest: null,
++      }),
++    })
++    scrubPersistedConversationContext(SESSION, storage)
++    const raw = storage.map.get(KEY)
++    expect(raw).toBeDefined()
++    expect(raw).not.toContain('SECRET')
++    expect(raw).not.toContain(CONTEXT_START)
++    expect(JSON.parse(raw ?? '{}').draft.text).toBe('MY_QUESTION')
++  })
++
++  it('removes the localStorage key entirely when only context was present', () => {
++    const storage = memoryStorage({
++      [KEY]: JSON.stringify({ draft: { text: ENVELOPE, references: [] }, view: null, viewRequest: null }),
++    })
++    scrubPersistedConversationContext(SESSION, storage)
++    expect(storage.map.has(KEY)).toBe(false)
++  })
++
++  it('preserves a persisted view preference when stripping context', () => {
++    const storage = memoryStorage({
++      [KEY]: JSON.stringify({ draft: { text: ENVELOPE, references: [] }, view: 'chat', viewRequest: null }),
++    })
++    scrubPersistedConversationContext(SESSION, storage)
++    expect(JSON.parse(storage.map.get(KEY) ?? '{}').view).toBe('chat')
++    expect(storage.map.get(KEY)).not.toContain('SECRET')
++  })
++
++  it('does not rewrite entries without context markers', () => {
++    const raw = JSON.stringify({ draft: { text: 'ordinary draft', references: [] }, view: null, viewRequest: null })
++    const storage = memoryStorage({ [KEY]: raw })
++    scrubPersistedConversationContext(SESSION, storage)
++    expect(storage.map.get(KEY)).toBe(raw)
++  })
++
++  it('drops malformed persisted entries that still contain sensitive markers', () => {
++    const storage = memoryStorage({ [KEY]: '{bad json with <side-qa-context> SECRET' })
++    scrubPersistedConversationContext(SESSION, storage)
++    expect(storage.map.has(KEY)).toBe(false)
++  })
++})
+diff --git a/packages/experimental/client-ui-side-qa/tests/control.client.spec.ts b/packages/experimental/client-ui-side-qa/tests/control.client.spec.ts
+new file mode 100644
+index 0000000000..3d556feb8b
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/tests/control.client.spec.ts
+@@ -0,0 +1,88 @@
++/** SideqaControl keeps creation refusals precise and delegates model switches to the plugin Remote. */
++import { describe, expect, it, vi } from 'vitest'
++import type { SessionId } from '@deepseek-ai/dsh-session/types'
++import { SideqaControl } from '../src/client/control.ts'
++import { en, zh } from '../src/client/locales.ts'
++
++const MAIN = 'session-main' as SessionId
++const SIDE = 'session-side' as SessionId
++const SUBAGENT = 'session-subagent' as SessionId
++
++function makeControl(origins: Record<string, string | undefined>) {
++  const create = vi.fn()
++  const selectModel = vi.fn()
++  const openResourceIn = vi.fn()
++  const ctx = {
++    sidebarRight: {
++      mounted: { getSnapshot: () => MAIN },
++      openResourceIn,
++    },
++    sessions: {
++      list: {
++        getSnapshot: () => ({
++          byId: Object.fromEntries(Object.entries(origins).map(([id, origin]) => [id, { origin }])),
++        }),
++      },
++    },
++    remote: { sideQa: { create, selectModel } },
++    logger: { error: vi.fn(), warn: vi.fn() },
++  }
++  const config = {
++    includeSelection: { get: () => true },
++    includeCurrentFile: { get: () => true },
++    maxContextFiles: { get: () => 5 },
++    maxContextChars: { get: () => 8000 },
++    autoArchiveUnused: { get: () => true },
++    tabTitle: { get: () => undefined },
++  }
++  return {
++    control: new SideqaControl(ctx as never, config as never),
++    create,
++    selectModel,
++    openResourceIn,
++  }
++}
++
++describe('SideqaControl.create refusal notices', () => {
++  it('reports a side session cannot own another side Q&A instead of a retry hint', () => {
++    const { control, create } = makeControl({ [SIDE]: 'side' })
++    expect(control.create(SIDE)).toBe(false)
++    expect(create).not.toHaveBeenCalled()
++    expect(control.notice.getSnapshot()?.key).toBe('createFromSideForbidden')
++    expect(zh.createFromSideForbidden).toContain('侧边会话内不能再创建侧边提问')
++    expect(zh.createFromSideForbidden).not.toContain('稍后再试')
++    expect(en.createFromSideForbidden).not.toContain('later')
++  })
++
++  it('reports a subagent session cannot own a side Q&A', () => {
++    const { control } = makeControl({ [SUBAGENT]: 'subagent' })
++    expect(control.create(SUBAGENT)).toBe(false)
++    expect(control.notice.getSnapshot()?.key).toBe('createFromSubagentForbidden')
++  })
++})
++
++describe('SideqaControl.selectModel', () => {
++  it('delegates only to sideQa.selectModel and reports its result', async () => {
++    const { control, selectModel } = makeControl({ [SIDE]: 'side' })
++    selectModel.mockResolvedValue({ ok: true, value: { selected: { provider: 'p', model: 'm' } } })
++    await expect(control.selectModel({ sessionId: SIDE, provider: 'p', model: 'm' })).resolves.toEqual({ ok: true })
++    expect(selectModel).toHaveBeenCalledWith({ sessionId: SIDE, provider: 'p', model: 'm' })
++  })
++
++  it('returns the Remote failure message when selection is rejected', async () => {
++    const { control, selectModel } = makeControl({ [SIDE]: 'side' })
++    selectModel.mockResolvedValue({
++      ok: false,
++      error: { code: 'session/model-unavailable', message: 'model is not available' },
++    })
++    await expect(control.selectModel({ sessionId: SIDE, provider: 'p', model: 'bad' }))
++      .resolves.toEqual({ ok: false, message: 'session/model-unavailable: model is not available' })
++  })
++
++  it('returns a transport failure without attempting any fallback write', async () => {
++    const { control, selectModel } = makeControl({ [SIDE]: 'side' })
++    selectModel.mockRejectedValue(new Error('network down'))
++    await expect(control.selectModel({ sessionId: SIDE, provider: 'p', model: 'm' }))
++      .resolves.toEqual({ ok: false, message: 'network down' })
++  })
++})
+diff --git a/packages/experimental/client-ui-side-qa/tsconfig.client.json b/packages/experimental/client-ui-side-qa/tsconfig.client.json
+new file mode 100644
+index 0000000000..9b1e530c4c
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/tsconfig.client.json
+@@ -0,0 +1,93 @@
++{
++  "extends": "../../../tsconfig.base.client.json",
++  "compilerOptions": {
++    "rootDir": "src",
++    "outDir": "lib/types",
++    "tsBuildInfoFile": "lib/tsconfig.client.tsbuildinfo"
++  },
++  "include": [
++    "src/client",
++    "src/css-modules.d.ts",
++    "src/types.ts"
++  ],
++  "references": [
++    {
++      "path": "../../../vendor/cordis"
++    },
++    {
++      "path": "../../api/remote-access/tsconfig.client.json"
++    },
++    {
++      "path": "../../api/remotes/tsconfig.client.json"
++    },
++    {
++      "path": "../../api/session-controller/tsconfig.client.json"
++    },
++    {
++      "path": "../../api/settings-controller/tsconfig.json"
++    },
++    {
++      "path": "../../api/workspace-controller/tsconfig.client.json"
++    },
++    {
++      "path": "../../client/config"
++    },
++    {
++      "path": "../../client/locale/tsconfig.client.json"
++    },
++    {
++      "path": "../../client/resources"
++    },
++    {
++      "path": "../../client/shortcuts/tsconfig.client.json"
++    },
++    {
++      "path": "../../client/store"
++    },
++    {
++      "path": "../../client/ui-chat/tsconfig.client.json"
++    },
++    {
++      "path": "../../client/ui-commands"
++    },
++    {
++      "path": "../../client/ui-conversation/tsconfig.client.json"
++    },
++    {
++      "path": "../../client/ui-primitives"
++    },
++    {
++      "path": "../../client/ui-renderer"
++    },
++    {
++      "path": "../../client/ui-session"
++    },
++    {
++      "path": "../../client/ui-session-panel"
++    },
++    {
++      "path": "../../client/ui-session-status/tsconfig.client.json"
++    },
++    {
++      "path": "../../client/ui-sidebar-right"
++    },
++    {
++      "path": "../../client/ui-slots"
++    },
++    {
++      "path": "../../client/ui-workspace/tsconfig.client.json"
++    },
++    {
++      "path": "../../core/agent"
++    },
++    {
++      "path": "../../core/session"
++    },
++    {
++      "path": "../../session/session-projection"
++    },
++    {
++      "path": "../../typert/protocol"
++    }
++  ]
++}
+diff --git a/packages/experimental/client-ui-side-qa/tsconfig.host.json b/packages/experimental/client-ui-side-qa/tsconfig.host.json
+new file mode 100644
+index 0000000000..f502893860
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/tsconfig.host.json
+@@ -0,0 +1,64 @@
++{
++  "extends": "../../../tsconfig.base.json",
++  "compilerOptions": {
++    "rootDir": "src",
++    "outDir": "lib/types",
++    "tsBuildInfoFile": "lib/tsconfig.host.tsbuildinfo"
++  },
++  "files": [
++    "src/archive.ts",
++    "src/index.ts",
++    "src/projection.ts",
++    "src/types.ts"
++  ],
++  "references": [
++    {
++      "path": "../../../vendor/cordis"
++    },
++    {
++      "path": "../../api/session-controller/tsconfig.host.json"
++    },
++    {
++      "path": "../../core/agent"
++    },
++    {
++      "path": "../../core/agent-default-model"
++    },
++    {
++      "path": "../../core/session"
++    },
++    {
++      "path": "../../core/session-store"
++    },
++    {
++      "path": "../../core/system-prompt"
++    },
++    {
++      "path": "../../interaction/commands"
++    },
++    {
++      "path": "../../llm/llm"
++    },
++    {
++      "path": "../../preset/agent-preset-registry"
++    },
++    {
++      "path": "../../session-query/session-query"
++    },
++    {
++      "path": "../../session/session-projection"
++    },
++    {
++      "path": "../../session/session-title"
++    },
++    {
++      "path": "../../typert/protocol"
++    },
++    {
++      "path": "../../util/brand"
++    },
++    {
++      "path": "../../workspace/workspace"
++    }
++  ]
++}
+diff --git a/packages/experimental/client-ui-side-qa/tsconfig.json b/packages/experimental/client-ui-side-qa/tsconfig.json
+new file mode 100644
+index 0000000000..2a0b0e33f7
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/tsconfig.json
+@@ -0,0 +1,7 @@
++{
++  "files": [],
++  "references": [
++    { "path": "./tsconfig.host.json" },
++    { "path": "./tsconfig.client.json" }
++  ]
++}
+diff --git a/packages/experimental/client-ui-side-qa/tsdown.config.ts b/packages/experimental/client-ui-side-qa/tsdown.config.ts
+new file mode 100644
+index 0000000000..e0c1efd7dc
+--- /dev/null
++++ b/packages/experimental/client-ui-side-qa/tsdown.config.ts
+@@ -0,0 +1,3 @@
++import { clientBundle } from '../../client/tsdown.client.ts'
++
++export default clientBundle(import.meta.dirname, ['lib/types/index.js'], { hostPhase: true })
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 26cbd3048a..1afa60b713 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -12810,6 +12810,136 @@ importers:
+         specifier: ^19.3.1
+         version: 19.3.1(react@19.3.1)
+ 
++  packages/experimental/client-ui-side-qa:
++    dependencies:
++      '@deepseek-ai/dsh-brand':
++        specifier: workspace:*
++        version: link:../../util/brand
++      '@deepseek-ai/dsh-typert-protocol':
++        specifier: workspace:*
++        version: link:../../typert/protocol
++      '@deepseek-ai/schemastery':
++        specifier: link:../../../vendor/schemastery
++        version: link:../../../vendor/schemastery
++      zod:
++        specifier: 4.6.6
++        version: 4.6.6
++    devDependencies:
++      '@deepseek-ai/cordis':
++        specifier: workspace:~
++        version: link:../../../vendor/cordis
++      '@deepseek-ai/dsh-agent':
++        specifier: workspace:*
++        version: link:../../core/agent
++      '@deepseek-ai/dsh-agent-default-model':
++        specifier: workspace:*
++        version: link:../../core/agent-default-model
++      '@deepseek-ai/dsh-agent-preset-registry':
++        specifier: workspace:*
++        version: link:../../preset/agent-preset-registry
++      '@deepseek-ai/dsh-api-remote-access':
++        specifier: workspace:*
++        version: link:../../api/remote-access
++      '@deepseek-ai/dsh-api-remotes':
++        specifier: workspace:*
++        version: link:../../api/remotes
++      '@deepseek-ai/dsh-api-session-controller':
++        specifier: workspace:*
++        version: link:../../api/session-controller
++      '@deepseek-ai/dsh-api-settings-controller':
++        specifier: workspace:*
++        version: link:../../api/settings-controller
++      '@deepseek-ai/dsh-api-workspace-controller':
++        specifier: workspace:*
++        version: link:../../api/workspace-controller
++      '@deepseek-ai/dsh-client-config':
++        specifier: workspace:*
++        version: link:../../client/config
++      '@deepseek-ai/dsh-client-locale':
++        specifier: workspace:*
++        version: link:../../client/locale
++      '@deepseek-ai/dsh-client-resources':
++        specifier: workspace:*
++        version: link:../../client/resources
++      '@deepseek-ai/dsh-client-shortcuts':
++        specifier: workspace:*
++        version: link:../../client/shortcuts
++      '@deepseek-ai/dsh-client-store':
++        specifier: workspace:*
++        version: link:../../client/store
++      '@deepseek-ai/dsh-client-test-runtime':
++        specifier: workspace:*
++        version: link:../../test-support/client-runtime
++      '@deepseek-ai/dsh-client-ui-chat':
++        specifier: workspace:*
++        version: link:../../client/ui-chat
++      '@deepseek-ai/dsh-client-ui-commands':
++        specifier: workspace:*
++        version: link:../../client/ui-commands
++      '@deepseek-ai/dsh-client-ui-conversation':
++        specifier: workspace:*
++        version: link:../../client/ui-conversation
++      '@deepseek-ai/dsh-client-ui-primitives':
++        specifier: workspace:*
++        version: link:../../client/ui-primitives
++      '@deepseek-ai/dsh-client-ui-renderer':
++        specifier: workspace:*
++        version: link:../../client/ui-renderer
++      '@deepseek-ai/dsh-client-ui-session':
++        specifier: workspace:*
++        version: link:../../client/ui-session
++      '@deepseek-ai/dsh-client-ui-session-panel':
++        specifier: workspace:*
++        version: link:../../client/ui-session-panel
++      '@deepseek-ai/dsh-client-ui-session-status':
++        specifier: workspace:*
++        version: link:../../client/ui-session-status
++      '@deepseek-ai/dsh-client-ui-sidebar-right':
++        specifier: workspace:*
++        version: link:../../client/ui-sidebar-right
++      '@deepseek-ai/dsh-client-ui-slots':
++        specifier: workspace:*
++        version: link:../../client/ui-slots
++      '@deepseek-ai/dsh-client-ui-workspace':
++        specifier: workspace:*
++        version: link:../../client/ui-workspace
++      '@deepseek-ai/dsh-commands':
++        specifier: workspace:*
++        version: link:../../interaction/commands
++      '@deepseek-ai/dsh-llm':
++        specifier: workspace:*
++        version: link:../../llm/llm
++      '@deepseek-ai/dsh-session':
++        specifier: workspace:*
++        version: link:../../core/session
++      '@deepseek-ai/dsh-session-projection':
++        specifier: workspace:*
++        version: link:../../session/session-projection
++      '@deepseek-ai/dsh-session-query':
++        specifier: workspace:*
++        version: link:../../session-query/session-query
++      '@deepseek-ai/dsh-session-store':
++        specifier: workspace:*
++        version: link:../../core/session-store
++      '@deepseek-ai/dsh-session-title':
++        specifier: workspace:*
++        version: link:../../session/session-title
++      '@deepseek-ai/dsh-system-prompt':
++        specifier: workspace:*
++        version: link:../../core/system-prompt
++      '@deepseek-ai/dsh-workspace':
++        specifier: workspace:*
++        version: link:../../workspace/workspace
++      '@testing-library/react':
++        specifier: ^16.3.3
++        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.2))(@types/react@19.3.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
++      react:
++        specifier: ^19.3.1
++        version: 19.3.1
++      react-dom:
++        specifier: ^19.3.1
++        version: 19.3.1(react@19.3.1)
++
+   packages/experimental/client-ui-sidechat:
+     dependencies:
+       '@deepseek-ai/dsh-brand':
+diff --git a/scripts/experimental-package-policy.ts b/scripts/experimental-package-policy.ts
+index 61e9ffa34a..5b03ed9cd3 100644
+--- a/scripts/experimental-package-policy.ts
++++ b/scripts/experimental-package-policy.ts
+@@ -44,6 +44,7 @@ export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, strin
+   'packages/experimental/client-ui-read-aloud': '@deepseek-ai/dsh-client-ui-read-aloud',
+   'packages/experimental/read-aloud-bundle': '@deepseek-ai/dsh-read-aloud-bundle',
+   'packages/experimental/client-ui-sidechat': '@deepseek-ai/dsh-client-ui-sidechat',
++  'packages/experimental/client-ui-side-qa': '@deepseek-ai/dsh-client-ui-side-qa',
+   'packages/experimental/client-ui-slot-inspector': '@deepseek-ai/dsh-client-ui-slot-inspector',
+   'packages/experimental/llm-mock': '@deepseek-ai/dsh-llm-mock',
+ } satisfies Record<`packages/experimental/${string}`, `@deepseek-ai/dsh-${string}`>
+diff --git a/tsconfig.base.json b/tsconfig.base.json
+index 354afe6289..b0ebfa892c 100644
+--- a/tsconfig.base.json
++++ b/tsconfig.base.json
+@@ -512,6 +512,9 @@
+       "@deepseek-ai/dsh-client-ui-sidechat": ["./packages/experimental/client-ui-sidechat/src"],
+       "@deepseek-ai/dsh-client-ui-sidechat/client": ["./packages/experimental/client-ui-sidechat/src/client/index.ts"],
+       "@deepseek-ai/dsh-client-ui-sidechat/types": ["./packages/experimental/client-ui-sidechat/src/types.ts"],
++      "@deepseek-ai/dsh-client-ui-side-qa": ["./packages/experimental/client-ui-side-qa/src"],
++      "@deepseek-ai/dsh-client-ui-side-qa/client": ["./packages/experimental/client-ui-side-qa/src/client/index.ts"],
++      "@deepseek-ai/dsh-client-ui-side-qa/types": ["./packages/experimental/client-ui-side-qa/src/types.ts"],
+       "@deepseek-ai/dsh-experimental-session-inspector": ["./packages/experimental/session-inspector/src"],
+       "@deepseek-ai/dsh-experimental-session-inspector/client": ["./packages/experimental/session-inspector/src/client/index.ts"],
+       "@deepseek-ai/dsh-experimental-inspector/client": ["./packages/experimental/inspector/src/client/index.ts"],
+diff --git a/tsconfig.client.json b/tsconfig.client.json
+index baa8976012..3686c0463c 100644
+--- a/tsconfig.client.json
++++ b/tsconfig.client.json
+@@ -99,6 +99,7 @@
+     { "path": "./packages/experimental/liveshare-protocol/tsconfig.client.json" },
+     { "path": "./packages/experimental/liveshare/tsconfig.client.json" },
+     { "path": "./packages/experimental/client-ui-sidechat/tsconfig.client.json" },
++    { "path": "./packages/experimental/client-ui-side-qa/tsconfig.client.json" },
+     { "path": "./packages/experimental/session-inspector" },
+     { "path": "./packages/experimental/client-ui-slot-inspector" },
+     { "path": "./packages/experimental/client-ui-forge/tsconfig.client.json" },
+diff --git a/tsconfig.host.json b/tsconfig.host.json
+index ef7554925c..28548710b9 100644
+--- a/tsconfig.host.json
++++ b/tsconfig.host.json
+@@ -270,6 +270,7 @@
+     { "path": "./packages/experimental/forge-bundle" },
+     { "path": "./packages/experimental/client-ui-forge/tsconfig.host.json" },
+     { "path": "./packages/experimental/client-ui-sidechat/tsconfig.host.json" },
++    { "path": "./packages/experimental/client-ui-side-qa/tsconfig.host.json" },
+     { "path": "./packages/session-query/tool-session-list" },
+     { "path": "./packages/session/session-title-llm" },
+     { "path": "./packages/session/session-title-first-prompt-llm" },

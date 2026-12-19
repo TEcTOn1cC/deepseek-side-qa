@@ -1,0 +1,43 @@
+DeepSeek Side Q&A
+Copyright (c) 2026 deepseek-side-qa contributors
+
+This project is derived from and is intended to patch:
+  deepseek-ai/deepseek-harness
+  https://github.com/deepseek-ai/deepseek-harness
+  Commit: 9e7a0955611d0ce6ad198b8b750cbb90ee1d120b
+  License: MIT (Copyright (c) 2026 DeepSeek)
+
+Modification scope
+------------------
+1. Adds the new in-repository plugin package:
+     packages/experimental/client-ui-side-qa
+   (`@deepseek-ai/dsh-client-ui-side-qa`), including its Host/Client sources,
+   configuration files, and unit tests. The complete source snapshot is also
+   provided under `src/client-ui-side-qa/` in this repository.
+
+2. Minimal integration changes to the upstream repository are captured in
+   `patch/changes.patch`:
+   - scripts/experimental-package-policy.ts (register the new package)
+   - tsconfig.base.json (package path aliases)
+   - tsconfig.host.json / tsconfig.client.json (project references)
+   - pnpm-lock.yaml (workspace importer for the new package)
+
+3. No prebuilt binaries, build outputs, node_modules, credentials, or private
+   test harnesses from the development environment are included.
+
+4. The upstream MIT license text and copyright notice are retained in
+   `LICENSE`; new code added by this project is copyright
+   "Copyright (c) 2026 deepseek-side-qa contributors".
+
+Interaction reference
+---------------------
+Antigravity's sidebar chat interaction was used only as a high-level product
+and UX reference. No Antigravity source code, text, images, icons, or other
+assets were copied into this project, and this project is not affiliated with
+or endorsed by Antigravity or Google.
+
+Third-party software
+--------------------
+Building and running this project requires the upstream deepseek-harness
+repository and its third-party dependencies, which remain under their own
+respective licenses. This repository does not redistribute those dependencies.
